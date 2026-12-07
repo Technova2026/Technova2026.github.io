@@ -730,13 +730,148 @@
             fill: var(--poster-blue);
         }
 
-        /* Make it horizontally scrollable on mobile */
+        /* Mobile Responsive 3D Central-Pole Schedule Tree - Full Screen Fit */
         @media screen and (max-width: 768px) {
+            .swipe-indicator {
+                display: none !important;
+            }
+
+            .schedule-section {
+                overflow: hidden; /* Keep 3D revolving cards safely contained */
+                padding: 30px 0 60px 0;
+            }
+
+            .timeline-wrapper {
+                overflow: visible !important;
+                padding: 10px 4px 30px 4px;
+                width: 100%;
+            }
+
             .timeline {
-                /* Forces the container wide enough so cards are never squished */
-                min-width: 750px; 
-                margin-left: auto;
-                margin-right: auto;
+                min-width: 0 !important;
+                width: calc(100% - 16px) !important;
+                max-width: 100% !important;
+                margin: 10px auto 0 auto;
+                perspective: 900px;
+                transform-style: preserve-3d;
+                overflow: visible !important;
+            }
+
+            .timeline::after {
+                width: 4px;
+                margin-left: -2px;
+            }
+
+            .timeline-item {
+                padding: 16px 0;
+                overflow: visible !important;
+            }
+
+            .timeline-item.left {
+                left: 6px;
+                width: calc(50% - 6px);
+                padding-right: 14px;
+                transform-origin: 100% 50%;
+            }
+
+            .timeline-item.right {
+                left: 50%;
+                width: calc(50% - 6px);
+                padding-left: 14px;
+                transform-origin: 0% 50%;
+            }
+
+            .left .timeline-branch {
+                width: 14px;
+            }
+
+            .right .timeline-branch {
+                width: 14px;
+            }
+
+            .timeline-branch::after {
+                height: 4px;
+                width: 8px;
+            }
+
+            .left .timeline-branch::after {
+                animation: laserStreamLeftMobile 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            }
+
+            .right .timeline-branch::after {
+                animation: laserStreamRightMobile 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            }
+
+            @keyframes laserStreamLeftMobile {
+                0% { right: -3px; opacity: 0; }
+                25% { opacity: 1; }
+                75% { opacity: 1; }
+                100% { right: 11px; opacity: 0; }
+            }
+
+            @keyframes laserStreamRightMobile {
+                0% { left: -3px; opacity: 0; }
+                25% { opacity: 1; }
+                75% { opacity: 1; }
+                100% { left: 11px; opacity: 0; }
+            }
+
+            .schedule-card-face {
+                padding: 12px 10px;
+                border-radius: 12px;
+            }
+
+            .schedule-time {
+                font-size: 0.68rem;
+                padding: 3px 8px;
+                margin-bottom: 6px;
+                gap: 4px;
+                letter-spacing: 0;
+            }
+
+            .schedule-time::before {
+                width: 5px;
+                height: 5px;
+            }
+
+            .schedule-title {
+                font-size: 0.88rem;
+                line-height: 1.25;
+                margin-bottom: 5px;
+                letter-spacing: 0.3px;
+                word-break: break-word;
+            }
+
+            .schedule-venue {
+                font-size: 0.72rem;
+                gap: 5px;
+                line-height: 1.2;
+            }
+
+            .venue-icon {
+                width: 11px;
+                height: 11px;
+                flex-shrink: 0;
+            }
+
+            .card-back-badge {
+                font-size: 0.58rem;
+                letter-spacing: 1px;
+                margin-bottom: 4px;
+                gap: 4px;
+            }
+
+            .card-back-action {
+                font-size: 0.65rem;
+                padding: 4px 8px;
+                margin-top: 6px;
+                gap: 4px;
+            }
+
+            .schedule-3d-btn {
+                font-size: 0.68rem;
+                padding: 7px 14px;
+                letter-spacing: 1px;
             }
         }
 
