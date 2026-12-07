@@ -521,56 +521,6 @@
         }
 
 
-        /* 3D Schedule Controls */
-        .schedule-controls {
-            position: relative;
-            z-index: 10;
-        }
-
-        .schedule-3d-btn {
-            background: rgba(8, 16, 24, 0.9);
-            border: 1px solid var(--poster-blue);
-            color: #ffffff;
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(0.72rem, 2.5vw, 0.85rem);
-            font-weight: 700;
-            padding: 8px 18px;
-            border-radius: 30px;
-            cursor: pointer;
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.35);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-        }
-
-        .schedule-3d-btn:hover {
-            border-color: var(--poster-pink);
-            box-shadow: 0 0 25px rgba(0, 255, 136, 0.5);
-            color: var(--poster-pink);
-            transform: scale(1.04);
-        }
-
-        .schedule-3d-btn.paused {
-            border-color: rgba(255, 255, 255, 0.25);
-            box-shadow: none;
-            color: #888888;
-        }
-
-        .schedule-3d-btn.paused .btn-pulse-dot {
-            background: #666666;
-            box-shadow: none;
-            animation: none;
-        }
-
-        .btn-pulse-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--poster-pink);
-            box-shadow: 0 0 8px var(--poster-pink);
-            animation: beaconBlink 1.2s infinite;
-        }
 
         /* Schedule Card inside the rotating branch */
         .schedule-card {
@@ -868,11 +818,6 @@
                 gap: 4px;
             }
 
-            .schedule-3d-btn {
-                font-size: 0.68rem;
-                padding: 7px 14px;
-                letter-spacing: 1px;
-            }
         }
 
         /* --- SPONSOR SECTION --- */
@@ -1076,13 +1021,6 @@
     <section class="schedule-section">
         <h2 class="section-title">Event <span>Schedule</span></h2>
         
-        <!-- Interactive 3D 360° Central Pole Rotation Control -->
-        <div class="schedule-controls text-center mb-4">
-            <button id="toggle3DRotationBtn" class="schedule-3d-btn" type="button" onclick="toggle3DRotation()">
-                <span class="btn-pulse-dot"></span>
-                <span id="toggle3DLabel">3D 360° CENTRAL POLE ROTATION: ACTIVE</span>
-            </button>
-        </div>
 
         <div class="swipe-indicator d-md-none">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg>
@@ -1405,24 +1343,6 @@
             },
         });
 
-        // Toggle 3D 360° Central Pole Rotation of Schedule Tree Branches
-        function toggle3DRotation() {
-            const items = document.querySelectorAll('.timeline-item');
-            const btn = document.getElementById('toggle3DRotationBtn');
-            const label = document.getElementById('toggle3DLabel');
-            if (!btn || !label) return;
-            
-            const isCurrentlyPaused = btn.classList.contains('paused');
-            if (isCurrentlyPaused) {
-                items.forEach(item => item.style.animationPlayState = 'running');
-                btn.classList.remove('paused');
-                label.innerText = '3D 360° CENTRAL POLE ROTATION: ACTIVE';
-            } else {
-                items.forEach(item => item.style.animationPlayState = 'paused');
-                btn.classList.add('paused');
-                label.innerText = '3D ROTATION: PAUSED (CLICK TO RESUME)';
-            }
-        }
 
         // Timeline Scroll Animation Observer (Vertical Scroll)
         document.addEventListener("DOMContentLoaded", function() {
