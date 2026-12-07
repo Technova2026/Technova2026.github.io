@@ -85,20 +85,6 @@
             transform: translateY(-1px);
         }
 
-        @media (max-width: 480px) {
-            .top-nav {
-                padding: 10px 12px;
-            }
-            .nav-logo {
-                font-size: 1.05rem;
-            }
-            .nav-register-btn {
-                padding: 6px 10px;
-                font-size: 0.68rem;
-                letter-spacing: 0.5px;
-            }
-        }
-
         #particles-js {
             position: fixed;
             width: 100%;
@@ -122,158 +108,60 @@
             background: radial-gradient(circle at center, rgba(0, 229, 255, 0.12) 0%, rgba(5, 150, 105, 0.08) 45%, transparent 70%);
         }
 
-        /* --- HERO STATUS PILL --- */
-        .hero-status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            background: rgba(0, 229, 255, 0.08);
-            border: 1px solid rgba(0, 229, 255, 0.35);
-            padding: 7px 18px;
-            border-radius: 50px;
-            margin-bottom: 20px;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            box-shadow: 0 0 16px rgba(0, 229, 255, 0.18), inset 0 0 10px rgba(0, 255, 136, 0.1);
-        }
-
-        .status-pulse-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--poster-mint);
-            border-radius: 50%;
-            box-shadow: 0 0 8px var(--poster-mint);
-            animation: heroDotPulse 1.8s infinite ease-in-out;
-        }
-
-        @keyframes heroDotPulse {
-            0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 8px var(--poster-mint); }
-            50% { transform: scale(1.4); opacity: 0.6; box-shadow: 0 0 16px var(--poster-mint); }
-        }
-
-        .status-pill-text {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(0.65rem, 2.2vw, 0.8rem);
-            letter-spacing: 2px;
-            color: #d1fae5;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
         .college-presents {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(0.75rem, 2.6vw, 1.15rem);
-            color: #e2e8f0;
+            font-size: clamp(0.75rem, 3vw, 1.2rem);
+            color: #e0e0e0;
             text-transform: uppercase;
-            letter-spacing: clamp(1px, 0.5vw, 2.5px);
-            margin-bottom: 18px;
+            letter-spacing: clamp(1px, 0.5vw, 3px);
+            margin-bottom: 25px;
             font-weight: 600;
-            text-shadow: 0 0 12px rgba(0, 255, 136, 0.3);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
             line-height: 1.5;
         }
 
-        .presents-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 6px;
-            font-size: clamp(0.65rem, 2vw, 0.9rem);
-            letter-spacing: 5px;
-            color: var(--poster-mint);
-            font-weight: 700;
-            text-shadow: 0 0 10px rgba(0, 255, 136, 0.7);
-        }
-
-        .presents-badge .bracket {
-            color: var(--poster-cyan);
-            font-weight: 900;
-        }
-
-        /* --- HERO TITLE & BADGE --- */
-        .hero-title-group {
-            position: relative;
+        .presents-text {
+            color: var(--poster-pink);
+            font-size: clamp(0.65rem, 2.5vw, 1rem);
+            letter-spacing: 6px;
+            font-weight: 400;
             display: inline-block;
-            margin-bottom: 14px;
+            margin-top: 5px;
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+        }
+
+        .glitch-title, #launch-notice {
+            visibility: hidden; 
         }
 
         .glitch-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2.4rem, 8.5vw, 5.5rem);
+            font-size: clamp(2.2rem, 8vw, 5rem);
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: clamp(3px, 1.5vw, 10px);
-            color: #ffffff;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 25px rgba(0, 229, 255, 0.95), 0 0 50px rgba(0, 255, 136, 0.7);
-            line-height: 1.1;
-            margin: 0;
-            display: inline-flex;
-            align-items: center;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: clamp(8px, 2vw, 20px);
-        }
-
-        .title-year-badge {
-            font-size: clamp(1.1rem, 4vw, 2.4rem);
-            font-weight: 900;
-            padding: 4px 14px;
-            border-radius: 12px;
-            background: rgba(0, 255, 136, 0.15);
-            border: 2px solid var(--poster-mint);
-            color: var(--poster-mint);
-            text-shadow: 0 0 15px rgba(0, 255, 136, 0.8);
-            box-shadow: 0 0 25px rgba(0, 255, 136, 0.45), inset 0 0 12px rgba(0, 229, 255, 0.25);
-            letter-spacing: 2px;
-            vertical-align: middle;
-            transform: translateY(-2px);
-        }
-
-        /* --- TERMINAL SUBTITLE --- */
-        .terminal-subtitle-bar {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            background: rgba(4, 7, 12, 0.7);
-            border: 1px solid rgba(0, 255, 136, 0.25);
-            border-radius: 8px;
-            padding: 8px 18px;
-            margin-bottom: 22px;
-            max-width: 95%;
-            box-shadow: inset 0 0 15px rgba(0, 255, 136, 0.08);
-        }
-
-        .terminal-prompt {
-            font-family: 'Orbitron', monospace;
-            font-size: clamp(0.7rem, 2vw, 0.95rem);
-            font-weight: 700;
-            color: var(--poster-cyan);
-            letter-spacing: 1px;
-            text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+            color: var(--poster-blue);
+            text-shadow: 0 0 25px rgba(0, 229, 255, 0.8), 0 0 50px rgba(0, 255, 136, 0.3);
+            margin-bottom: 10px;
         }
 
         .subtitle {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(0.75rem, 2.5vw, 1.15rem);
-            color: #ffffff;
-            letter-spacing: clamp(1px, 0.8vw, 3px);
+            font-size: clamp(0.9rem, 4vw, 1.5rem);
+            color: var(--poster-pink);
+            letter-spacing: clamp(1px, 1vw, 5px);
             text-transform: uppercase;
-            min-height: 1.4em;
-            margin: 0;
+            min-height: 1.6em;
+            margin-bottom: 10px;
             text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
-            font-weight: 600;
         }
 
         .cursor {
             display: inline-block;
             width: 8px;
-            height: 1em;
-            background-color: var(--poster-mint);
-            margin-left: 6px;
-            vertical-align: middle;
+            background-color: var(--poster-pink);
+            margin-left: 5px;
             animation: blink 0.7s infinite;
-            box-shadow: 0 0 8px var(--poster-mint);
         }
 
         @keyframes blink {
@@ -281,210 +169,52 @@
             50% { opacity: 1; }
         }
 
-        /* --- HERO CONTINUOUS SCROLLING TICKER RIBBON --- */
-        .hero-ticker-wrap {
-            width: 100%;
-            max-width: 880px;
-            margin: 0 auto 26px auto;
-            display: flex;
-            align-items: center;
-            background: rgba(4, 12, 18, 0.82);
-            border: 1px solid rgba(0, 229, 255, 0.35);
-            border-radius: 30px;
-            overflow: hidden;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65), 0 0 20px rgba(0, 229, 255, 0.15);
-        }
-
-        .ticker-badge {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(0, 255, 136, 0.25));
-            color: #ffffff;
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(0.6rem, 1.8vw, 0.75rem);
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            padding: 8px 16px;
-            white-space: nowrap;
-            border-right: 1px solid rgba(0, 229, 255, 0.35);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
-        }
-
-        .ticker-live-dot {
-            width: 6px;
-            height: 6px;
-            background: var(--poster-cyan);
-            border-radius: 50%;
-            box-shadow: 0 0 6px var(--poster-cyan);
-            animation: heroDotPulse 1.4s infinite ease-in-out;
-        }
-
-        .ticker-track-container {
-            overflow: hidden;
-            white-space: nowrap;
-            position: relative;
-            flex-grow: 1;
-            padding: 7px 0;
-            mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
-            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
-        }
-
-        .hero-ticker-track {
-            display: inline-flex;
-            align-items: center;
-            gap: 22px;
-            animation: heroTickerGlider 26s linear infinite;
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(0.68rem, 2vw, 0.85rem);
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            color: #e2e8f0;
-        }
-
-        .hero-ticker-track:hover {
-            animation-play-state: paused;
-        }
-
-        @keyframes heroTickerGlider {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        .ticker-sep {
-            color: var(--poster-cyan);
-            font-weight: 900;
-            opacity: 0.7;
-        }
-
-        /* --- LAUNCH NOTICE & COUNTDOWN HUD --- */
         #launch-notice {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(0.72rem, 2.5vw, 0.95rem);
-            color: #d1fae5;
+            font-size: clamp(0.75rem, 3vw, 1.1rem);
+            color: #fff;
             letter-spacing: 2px;
-            margin-bottom: 12px; 
-            text-transform: uppercase;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            margin-bottom: 15px; 
+            text-shadow: 0 0 10px var(--poster-teal);
         }
 
         .countdown-box {
-            background: rgba(4, 7, 12, 0.85);
-            border: 1px solid rgba(0, 229, 255, 0.45);
-            border-radius: 18px;
-            padding: clamp(12px, 3.5vw, 22px) clamp(16px, 4vw, 32px);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: rgba(4, 7, 12, 0.75);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            border-radius: 15px;
+            padding: clamp(10px, 4vw, 20px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             display: inline-flex;
-            gap: clamp(10px, 3vw, 24px);
-            margin-top: 5px;
-            margin-bottom: 25px;
+            gap: clamp(8px, 2.5vw, 20px);
+            margin-top: 10px;
             max-width: 100%;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75), inset 0 0 20px rgba(0, 255, 136, 0.12), 0 0 30px rgba(0, 229, 255, 0.15);
-            position: relative;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), inset 0 0 18px rgba(0, 255, 136, 0.12);
         }
 
-        .count-item { 
-            min-width: clamp(52px, 16vw, 85px); 
-            text-align: center;
-            position: relative;
-        }
-
+        .count-item { min-width: clamp(55px, 18vw, 85px); }
         .count-number {
             display: block;
-            font-size: clamp(1.4rem, 6vw, 2.6rem);
+            font-size: clamp(1.4rem, 6vw, 2.5rem);
             font-weight: 900;
             font-family: 'Orbitron', sans-serif;
-            background: linear-gradient(180deg, #ffffff 20%, #bbf7d0 50%, var(--poster-cyan) 100%);
+            background: linear-gradient(180deg, #ffffff 25%, var(--poster-cyan) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            line-height: 1.1;
-            filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.5));
         }
-
         .count-label {
-            display: block;
-            font-size: clamp(0.55rem, 1.8vw, 0.7rem);
+            font-size: clamp(0.55rem, 2vw, 0.7rem);
             text-transform: uppercase;
             color: var(--poster-mint);
             font-weight: 700;
-            letter-spacing: 1.5px;
-            margin-top: 4px;
-        }
-
-        /* --- HERO CTA BUTTONS --- */
-        .hero-cta-group {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-top: 5px;
-            margin-bottom: 25px;
-            z-index: 15;
-            position: relative;
-        }
-
-        .hero-btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, #00e5ff 0%, #00ff88 100%);
-            color: #04070c !important;
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(0.78rem, 2.2vw, 0.95rem);
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            padding: 12px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            box-shadow: 0 0 25px rgba(0, 255, 136, 0.5), 0 4px 15px rgba(0, 0, 0, 0.4);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .hero-btn-primary:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 0 35px rgba(0, 255, 136, 0.8), 0 8px 25px rgba(0, 229, 255, 0.5);
-            color: #000000 !important;
-        }
-
-        .hero-btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(0, 229, 255, 0.08);
-            border: 1.5px solid var(--poster-cyan);
-            color: var(--poster-cyan) !important;
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(0.78rem, 2.2vw, 0.95rem);
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            padding: 11px 26px;
-            border-radius: 30px;
-            text-decoration: none;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
-        }
-
-        .hero-btn-secondary:hover {
-            background: rgba(0, 229, 255, 0.22);
-            border-color: var(--poster-mint);
-            color: #ffffff !important;
-            transform: translateY(-3px);
-            box-shadow: 0 0 25px rgba(0, 229, 255, 0.5);
+            letter-spacing: 1px;
         }
 
         .scroll-indicator {
-            position: relative;
-            margin: 15px auto 0 auto;
-            display: inline-block;
+            position: absolute;
+            bottom: 8vh; 
+            left: 50%;
+            transform: translateX(-50%);
             animation: bounce 2s infinite;
             opacity: 0.8;
             cursor: pointer;
@@ -492,8 +222,8 @@
         }
 
         .scroll-indicator svg {
-            width: 44px; 
-            height: 44px; 
+            width: 50px; 
+            height: 50px; 
             fill: none;
             stroke: var(--poster-blue);
             stroke-width: 4;
@@ -503,9 +233,9 @@
         }
 
         @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-12px); }
-            60% { transform: translateY(-6px); }
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-20px) translateX(-50%); }
+            60% { transform: translateY(-10px) translateX(-50%); }
         }
 
         /* --- 3D POSTER GALLERY --- */
@@ -1308,94 +1038,27 @@
     <div id="particles-js"></div>
 
     <div class="hero-section container">
-        <div class="hero-content-wrapper w-100">
+        <div class="animate__animated animate__fadeIn w-100">
             
-            <!-- Live Status Pill -->
-            <div class="hero-status-pill">
-                <span class="status-pulse-dot"></span>
-                <span class="status-pill-text">DEPT. OF ELECTRONICS ENGG // STATE-LEVEL TECH FEST</span>
-            </div>
-
-            <!-- College & Presents -->
-            <div class="college-presents">
+            <div class="college-presents animate__animated animate__fadeInDown">
                 Govt. Residential Women's Polytechnic College Payyanur <br>
-                <div class="presents-badge"><span class="bracket">[</span> PRESENTS <span class="bracket">]</span></div>
+                <span class="presents-text">PRESENTS</span>
             </div>
 
-            <!-- Futuristic SYNAPSE 2026 Title -->
-            <div class="hero-title-group">
-                <h1 id="main-heading" class="glitch-title">
-                    SYNAPSE <span class="title-year-badge">2026</span>
-                </h1>
-            </div>
-
-            <!-- Cyber Terminal Subtitle -->
-            <div class="terminal-subtitle-bar">
-                <span class="terminal-prompt">&gt; [SYS_CORE]</span>
-                <p class="subtitle"><span id="typing-text">Connecting Ideas. Creating Innovation.</span><span class="cursor">&nbsp;</span></p>
-            </div>
-
-            <!-- Live Scrolling Marquee Ribbon -->
-            <div class="hero-ticker-wrap">
-                <div class="ticker-badge"><span class="ticker-live-dot"></span> LIVE TICKER</div>
-                <div class="ticker-track-container">
-                    <div class="hero-ticker-track">
-                        <span>⚡ 10+ MEGA COMPETITIONS</span>
-                        <span class="ticker-sep">///</span>
-                        <span>🏆 ₹25,000+ CASH PRIZE POOL</span>
-                        <span class="ticker-sep">///</span>
-                        <span>📜 CERTIFICATES FOR ALL PARTICIPANTS</span>
-                        <span class="ticker-sep">///</span>
-                        <span>🤖 ROBO RACE &amp; DRONE ARENA</span>
-                        <span class="ticker-sep">///</span>
-                        <span>💡 IDEATHON &amp; PROJECT EXPO</span>
-                        <span class="ticker-sep">///</span>
-                        <span>🎮 PLAY VILLA &amp; ESPORTS</span>
-                        <span class="ticker-sep">///</span>
-                        <span>🔥 MARCH 16, 2026 // PAYYANUR</span>
-                        <span class="ticker-sep">///</span>
-                        <!-- Seamless Infinite Repeat -->
-                        <span>⚡ 10+ MEGA COMPETITIONS</span>
-                        <span class="ticker-sep">///</span>
-                        <span>🏆 ₹25,000+ CASH PRIZE POOL</span>
-                        <span class="ticker-sep">///</span>
-                        <span>📜 CERTIFICATES FOR ALL PARTICIPANTS</span>
-                        <span class="ticker-sep">///</span>
-                        <span>🤖 ROBO RACE &amp; DRONE ARENA</span>
-                        <span class="ticker-sep">///</span>
-                        <span>💡 IDEATHON &amp; PROJECT EXPO</span>
-                        <span class="ticker-sep">///</span>
-                        <span>🎮 PLAY VILLA &amp; ESPORTS</span>
-                        <span class="ticker-sep">///</span>
-                        <span>🔥 MARCH 16, 2026 // PAYYANUR</span>
-                        <span class="ticker-sep">///</span>
-                    </div>
-                </div>
-            </div>
+            <p class="subtitle"><span id="typing-text"></span><span class="cursor">&nbsp;</span></p>
             
-            <!-- Registrations HUD & Countdown -->
-            <div id="launch-notice"><span style="color:var(--poster-mint)">●</span> Registrations Close In <span style="color:var(--poster-mint)">●</span></div>
+            <h1 id="main-heading" class="glitch-title">SYNAPSE 2026</h1>
             
-            <div class="countdown-box">
+            <div id="launch-notice">Registrations Close In</div>
+            
+            <div class="countdown-box animate__animated animate__zoomIn">
                 <div class="count-item"><span class="count-number" id="days">00</span><span class="count-label">Days</span></div>
                 <div class="count-item"><span class="count-number" id="hours">00</span><span class="count-label">Hours</span></div>
                 <div class="count-item"><span class="count-number" id="minutes">00</span><span class="count-label">Mins</span></div>
                 <div class="count-item"><span class="count-number" id="seconds">00</span><span class="count-label">Secs</span></div>
             </div>
 
-            <!-- Call-To-Action Buttons -->
-            <div class="hero-cta-group">
-                <a href="https://synapse2026.github.io/registration.html" class="hero-btn-primary">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
-                    REGISTER FOR EVENTS
-                </a>
-                <a href="#events" class="hero-btn-secondary">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                    EXPLORE SCHEDULE &amp; POSTERS
-                </a>
-            </div>
-
-            <a href="#events" class="scroll-indicator" aria-label="Scroll Down">
+            <a href="#events" class="scroll-indicator animate__animated animate__fadeIn animate__delay-2s">
                 <svg viewBox="0 0 24 24">
                     <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
@@ -1846,47 +1509,44 @@
         timelineWrapper.addEventListener('mouseleave', resumeScroll);
         // --------------------------------------------------------
 
-        // Multi-Phrase Cycling Cyber Typewriter
-        const phrases = [
-            "Connecting Ideas. Creating Innovation.",
-            "10+ High-Octane Events // Cash Prizes & Certificates",
-            "Robotics • Coding • Project Expo • Gaming Arena",
-            "State Level Technical Symposium // March 16, 2026",
-            "Where Engineering Meets Imagination"
-        ];
-        
+        // Typing Effect & Animation Trigger
+        const fullText = "Connecting Ideas. Creating Innovation.";
+        const triggerPhrase = "Connecting Ideas."; 
         const typingElement = document.getElementById("typing-text");
-        let phraseIdx = 0;
-        let charIndex = 0;
+        const headingElement = document.getElementById("main-heading");
+        const launchNotice = document.getElementById("launch-notice");
+        
         let isDeleting = false;
+        let charIndex = 0;
+        let hasHeadingLoaded = false;
 
         function typeLoop() {
-            if (!typingElement) return;
-            const currentPhrase = phrases[phraseIdx];
-            
-            if (isDeleting) {
-                typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
-                charIndex++;
+            const currentDisplay = isDeleting 
+                ? fullText.substring(0, charIndex - 1) 
+                : fullText.substring(0, charIndex + 1);
+
+            typingElement.innerHTML = currentDisplay;
+            charIndex = isDeleting ? charIndex - 1 : charIndex + 1;
+
+            if (!isDeleting && currentDisplay.includes(triggerPhrase) && !hasHeadingLoaded) {
+                headingElement.style.visibility = "visible";
+                headingElement.classList.add("animate__animated", "animate__backInDown");
+                
+                setTimeout(() => {
+                    launchNotice.style.visibility = "visible";
+                    launchNotice.classList.add("animate__animated", "animate__fadeInUp");
+                }, 400);
+
+                hasHeadingLoaded = true;
             }
 
-            let typeSpeed = isDeleting ? 30 : 65;
-
-            if (!isDeleting && charIndex === currentPhrase.length) {
-                typeSpeed = 2200; // Pause at end of phrase
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                phraseIdx = (phraseIdx + 1) % phrases.length;
-                typeSpeed = 450; // Pause before starting next phrase
-            }
-
+            let typeSpeed = isDeleting ? 40 : 80;
+            if (!isDeleting && charIndex === fullText.length) { isDeleting = true; typeSpeed = 2000; } 
+            else if (isDeleting && charIndex === 0) { isDeleting = false; typeSpeed = 500; }
             setTimeout(typeLoop, typeSpeed);
         }
 
-        window.onload = () => setTimeout(typeLoop, 600);
+        window.onload = () => setTimeout(typeLoop, 800);
 
         // Countdown Timer
         const launchDate = new Date("March 16, 2026 23:59:59").getTime();
