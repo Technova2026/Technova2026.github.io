@@ -13,14 +13,24 @@
 
     <style>
         :root {
-            --poster-pink: #d11fb7;
-            --poster-blue: #1fc1d1;
-            --poster-purple: #741fd1;
-            --background-dark: #07060f;
+            --poster-pink: #00ff88;
+            --poster-blue: #00e5ff;
+            --poster-purple: #059669;
+            --poster-mint: #00ff88;
+            --poster-cyan: #00e5ff;
+            --poster-teal: #059669;
+            --poster-lime: #a3e635;
+            --background-dark: #04070c;
         }
 
         body { 
             background-color: var(--background-dark);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 136, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 229, 255, 0.08) 0%, transparent 40%),
+                linear-gradient(rgba(0, 229, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.015) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
             color: #fff;
             font-family: 'Segoe UI', Tahoma, sans-serif;
             margin: 0;
@@ -35,9 +45,10 @@
 
         .glass-panel {
             position: relative;
-            background: rgba(15, 12, 41, 0.4) !important;
+            background: rgba(8, 16, 24, 0.88) !important;
             border-radius: 25px;
-            border: 2px solid rgba(31, 193, 209, 0.4);
+            border: 2px solid rgba(0, 229, 255, 0.4);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 255, 136, 0.08);
             overflow: hidden;
             z-index: 5;
         }
@@ -153,12 +164,14 @@
         .terms-list { font-size: 0.85rem; color: #fff; list-style-type: decimal; font-weight: 600; text-align: left; }
 
         .btn-nav, .btn-submit { 
-            background: linear-gradient(135deg, var(--poster-blue), var(--poster-purple)); border: none; padding: 18px; 
+            background: linear-gradient(135deg, var(--poster-mint), var(--poster-cyan)); border: none; padding: 18px; 
             font-weight: 900; font-family: 'Orbitron', sans-serif; letter-spacing: 1.5px;
-            display: none; width: 100%; margin-top: 20px; border-radius: 10px; color: #fff;
+            display: none; width: 100%; margin-top: 20px; border-radius: 10px; color: #04070c;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+            transition: all 0.3s ease;
         }
 
-        .btn-submit { background: linear-gradient(135deg, var(--poster-pink), #741fd1); display: block; }
+        .btn-submit { background: linear-gradient(135deg, var(--poster-mint), var(--poster-cyan)); display: block; color: #04070c; }
 
         #successWrapper {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
@@ -166,7 +179,7 @@
             display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
         }
 
-        .success-card { background: rgba(15, 12, 41, 0.8); border: 2px solid var(--poster-blue); padding: 30px; border-radius: 20px; width: 100%; max-width: 450px; }
+        .success-card { background: rgba(8, 16, 24, 0.9); border: 2px solid var(--poster-cyan); padding: 30px; border-radius: 20px; width: 100%; max-width: 450px; box-shadow: 0 0 40px rgba(0, 229, 255, 0.3); }
         .is-invalid-custom { border-color: #ff4d4d !important; box-shadow: 0 0 10px rgba(255, 77, 77, 0.5) !important; }
         .is-valid-custom { border-color: #2ecc71 !important; box-shadow: 0 0 10px rgba(46, 204, 113, 0.5) !important; }
         /* Blinking animation for Group Event Tag */
@@ -317,13 +330,13 @@
 
         particlesJS("particles-js", {
             "particles": {
-                "number": { "value": 60 },
-                "color": { "value": ["#d11fb7", "#1fc1d1", "#741fd1"] },
+                "number": { "value": 55 },
+                "color": { "value": ["#00ff88", "#00e5ff", "#a3e635"] },
                 "shape": { "type": "circle" },
-                "opacity": { "value": 0.8 },
-                "size": { "value": 4 },
-                "line_linked": { "enable": true, "distance": 120, "color": "#741fd1", "opacity": 0.4, "width": 1 },
-                "move": { "enable": true, "speed": 2, "out_mode": "out" }
+                "opacity": { "value": 0.5 },
+                "size": { "value": 3.5 },
+                "line_linked": { "enable": true, "distance": 120, "color": "#00e5ff", "opacity": 0.25, "width": 1 },
+                "move": { "enable": true, "speed": 1.8, "out_mode": "out" }
             }
         });
 

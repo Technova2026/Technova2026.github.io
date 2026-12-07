@@ -17,12 +17,16 @@
     /* --- CORE ROOT & BASE STYLES --- */
 
     :root { 
-        --poster-pink: #d11fb7; 
-        --poster-blue: #1fc1d1; 
-        --poster-purple: #741fd1; 
-        --bg: #07060f; 
-        --glass: rgba(15, 12, 41, 0.85); 
-        --gold: #ffea00;
+        --poster-pink: #00ff88; 
+        --poster-blue: #00e5ff; 
+        --poster-purple: #059669; 
+        --poster-mint: #00ff88;
+        --poster-cyan: #00e5ff;
+        --poster-teal: #059669;
+        --poster-lime: #a3e635;
+        --bg: #04070c; 
+        --glass: rgba(8, 16, 24, 0.90); 
+        --gold: #a3e635;
         --app-scale: 1;
     }
 
@@ -66,7 +70,7 @@
 
     #particles-js { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
-    .scanline { position: fixed; top: 0; left: 0; width: 100%; height: 10px; background: rgba(31, 193, 209, 0.05); z-index: 10; animation: scan 8s linear infinite; pointer-events: none; }
+    .scanline { position: fixed; top: 0; left: 0; width: 100%; height: 10px; background: rgba(0, 229, 255, 0.05); z-index: 10; animation: scan 8s linear infinite; pointer-events: none; }
 
     @keyframes scan { from { top: -10%; } to { top: 110%; } }
 
@@ -2251,7 +2255,7 @@ const allEvents = ["Glow Craft", "Reverse X", "Trail Blaze", "Brain 2 Bot", "Tit
 
 
 
-    particlesJS("particles-js", { "particles": { "number": { "value": 60 }, "color": { "value": ["#d11fb7", "#1fc1d1"] }, "opacity": { "value": 0.5 }, "size": { "value": 4 }, "line_linked": { "enable": true, "distance": 180, "color": "#741fd1", "opacity": 0.4, "width": 2 }, "move": { "enable": true, "speed": 1.5 } } });
+    particlesJS("particles-js", { "particles": { "number": { "value": 60 }, "color": { "value": ["#00ff88", "#00e5ff", "#a3e635"] }, "opacity": { "value": 0.5 }, "size": { "value": 4 }, "line_linked": { "enable": true, "distance": 180, "color": "#00e5ff", "opacity": 0.3, "width": 2 }, "move": { "enable": true, "speed": 1.5 } } });
 
 
 

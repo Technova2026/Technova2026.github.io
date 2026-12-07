@@ -13,28 +13,30 @@
 
     <style>
         :root { 
-            --neon-blue: #1fc1d1; 
-            --neon-pink: #d11fb7; 
-            --dark-bg: #050508; 
-            --warning-gold: #ffc107; 
-            --emerald: #2ed573;
+            --neon-blue: #00e5ff; 
+            --neon-pink: #00ff88; 
+            --dark-bg: #04070c; 
+            --warning-gold: #a3e635; 
+            --emerald: #00ff88;
         }
         body { 
             background-color: var(--dark-bg); 
-            background-image: linear-gradient(rgba(31, 193, 209, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(31, 193, 209, 0.05) 1px, transparent 1px); 
-            background-size: 40px 40px; 
-            animation: moveGrid 30s linear infinite; 
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 255, 136, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(0, 229, 255, 0.06) 0%, transparent 40%),
+                linear-gradient(rgba(0, 229, 255, 0.02) 1px, transparent 1px), 
+                linear-gradient(90deg, rgba(0, 229, 255, 0.02) 1px, transparent 1px); 
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px; 
             color: #fff; 
             font-family: 'Rajdhani', sans-serif; 
             overflow-x: hidden; 
         }
-        @keyframes moveGrid { from { background-position: 0 0; } to { background-position: 0 1000px; } }
         .container { max-width: 920px; padding: 15px; margin: auto; position: relative; }
         h3, h4, h5 { font-family: 'Orbitron', sans-serif; color: var(--neon-blue); text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 10px var(--neon-blue); }
-        .hud-card { background: rgba(0, 0, 0, 0.85); border: 1px solid var(--neon-blue); border-radius: 12px; padding: 12px; text-align: center; }
+        .hud-card { background: rgba(8, 16, 24, 0.88); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 12px; padding: 12px; text-align: center; }
         .hud-val { font-family: 'Orbitron'; font-size: 1.5rem; color: var(--neon-pink); }
         .hud-label { font-size: 0.65rem; text-transform: uppercase; color: #888; letter-spacing: 1px; margin-top: 2px; }
-        .section-card { background: rgba(15, 15, 25, 0.92); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; padding: 20px; margin-bottom: 22px; backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .section-card { background: rgba(8, 16, 24, 0.90); border: 1px solid rgba(0, 229, 255, 0.18); border-radius: 16px; padding: 20px; margin-bottom: 22px; backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
         .report-preview { max-height: 380px; overflow-y: auto; border: 1px solid #333; border-radius: 10px; background: #07070d; }
         .table { color: #fff; font-size: 0.8rem; margin-bottom: 0; }
         .table thead th { position: sticky; top: 0; background: var(--neon-blue); color: #000; z-index: 5; font-family: 'Orbitron'; font-size: 0.65rem; letter-spacing: 0.5px; }

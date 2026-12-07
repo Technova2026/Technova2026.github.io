@@ -12,10 +12,14 @@
 
     <style>
         :root {
-            --poster-pink: #d11fb7;
-            --poster-blue: #1fc1d1;
-            --poster-purple: #741fd1;
-            --background-dark: #07060f;
+            --poster-pink: #00ff88;
+            --poster-blue: #00e5ff;
+            --poster-purple: #059669;
+            --poster-mint: #00ff88;
+            --poster-cyan: #00e5ff;
+            --poster-teal: #059669;
+            --poster-lime: #a3e635;
+            --background-dark: #04070c;
         }
 
         body, html {
@@ -23,6 +27,12 @@
             margin: 0;
             padding: 0;
             background-color: var(--background-dark);
+            background-image: 
+                radial-gradient(circle at 50% 12%, rgba(0, 255, 136, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 85% 85%, rgba(0, 229, 255, 0.06) 0%, transparent 50%),
+                linear-gradient(rgba(0, 229, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
             color: white;
             font-family: 'Segoe UI', sans-serif;
             overflow-x: hidden; 
@@ -34,14 +44,15 @@
             top: 0;
             width: 100%;
             padding: 15px 20px;
-            background: rgba(7, 6, 15, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(4, 7, 12, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             z-index: 1000;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(31, 193, 209, 0.2);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
         }
 
         .nav-logo {
@@ -50,27 +61,28 @@
             font-size: clamp(1.2rem, 4vw, 1.5rem);
             color: white;
             text-decoration: none;
-            text-shadow: 0 0 10px var(--poster-blue);
+            text-shadow: 0 0 12px var(--poster-blue);
         }
 
         .nav-register-btn {
-            background: linear-gradient(135deg, var(--poster-blue), var(--poster-purple));
+            background: linear-gradient(135deg, var(--poster-mint), var(--poster-cyan));
             border: none;
-            padding: 8px 15px;
-            color: white;
+            padding: 8px 16px;
+            color: #04070c;
             font-family: 'Orbitron', sans-serif;
-            font-weight: 700;
+            font-weight: 800;
             font-size: clamp(0.75rem, 3vw, 0.9rem);
-            border-radius: 5px;
+            border-radius: 6px;
             text-decoration: none;
             transition: 0.3s;
-            box-shadow: 0 0 15px rgba(31, 193, 209, 0.4);
+            box-shadow: 0 0 16px rgba(0, 255, 136, 0.4);
             white-space: nowrap;
         }
 
         .nav-register-btn:hover {
-            box-shadow: 0 0 25px rgba(209, 31, 183, 0.6);
-            color: white;
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.7);
+            color: #04070c;
+            transform: translateY(-1px);
         }
 
         #particles-js {
@@ -93,7 +105,7 @@
             z-index: 10;
             text-align: center;
             padding: 120px 15px 120px 15px; 
-            background: radial-gradient(circle at center, rgba(116, 31, 209, 0.15) 0%, transparent 70%);
+            background: radial-gradient(circle at center, rgba(0, 229, 255, 0.12) 0%, rgba(5, 150, 105, 0.08) 45%, transparent 70%);
         }
 
         .college-presents {
@@ -104,7 +116,7 @@
             letter-spacing: clamp(1px, 0.5vw, 3px);
             margin-bottom: 25px;
             font-weight: 600;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
             line-height: 1.5;
         }
 
@@ -115,7 +127,7 @@
             font-weight: 400;
             display: inline-block;
             margin-top: 5px;
-            text-shadow: 0 0 8px rgba(209, 31, 183, 0.5);
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
         }
 
         .glitch-title, #launch-notice {
@@ -129,7 +141,7 @@
             text-transform: uppercase;
             letter-spacing: clamp(3px, 1.5vw, 10px);
             color: var(--poster-blue);
-            text-shadow: 0 0 20px var(--poster-blue);
+            text-shadow: 0 0 25px rgba(0, 229, 255, 0.8), 0 0 50px rgba(0, 255, 136, 0.3);
             margin-bottom: 10px;
         }
 
@@ -141,6 +153,7 @@
             text-transform: uppercase;
             min-height: 1.6em;
             margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
         }
 
         .cursor {
@@ -162,20 +175,21 @@
             color: #fff;
             letter-spacing: 2px;
             margin-bottom: 15px; 
-            text-shadow: 0 0 10px var(--poster-purple);
+            text-shadow: 0 0 10px var(--poster-teal);
         }
 
         .countdown-box {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(31, 193, 209, 0.3);
+            background: rgba(4, 7, 12, 0.75);
+            border: 1px solid rgba(0, 229, 255, 0.4);
             border-radius: 15px;
             padding: clamp(10px, 4vw, 20px);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             display: inline-flex;
             gap: clamp(8px, 2.5vw, 20px);
             margin-top: 10px;
             max-width: 100%;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), inset 0 0 18px rgba(0, 255, 136, 0.12);
         }
 
         .count-item { min-width: clamp(55px, 18vw, 85px); }
@@ -184,11 +198,16 @@
             font-size: clamp(1.4rem, 6vw, 2.5rem);
             font-weight: 900;
             font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(180deg, #ffffff 25%, var(--poster-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         .count-label {
             font-size: clamp(0.55rem, 2vw, 0.7rem);
             text-transform: uppercase;
-            color: var(--poster-pink);
+            color: var(--poster-mint);
+            font-weight: 700;
+            letter-spacing: 1px;
         }
 
         .scroll-indicator {
@@ -242,6 +261,7 @@
         
         .section-title span {
             color: var(--poster-blue);
+            text-shadow: 0 0 15px rgba(0, 229, 255, 0.6);
         }
 
         .swiper {
@@ -257,8 +277,8 @@
             height: 390px; 
             border-radius: 12px;
             overflow: hidden;
-            border: 2px solid rgba(31, 193, 209, 0.3);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid rgba(0, 229, 255, 0.25);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
             transition: 0.4s;
         }
 
@@ -271,8 +291,8 @@
         }
 
         .swiper-slide-active {
-            border-color: var(--poster-pink);
-            box-shadow: 0 0 25px rgba(209, 31, 183, 0.6);
+            border-color: var(--poster-mint);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5), 0 0 12px rgba(0, 229, 255, 0.3);
         }
 
         .swiper-slide img {
@@ -284,10 +304,13 @@
 
         .swiper-pagination-bullet {
             background: var(--poster-blue);
+            opacity: 0.5;
         }
 
         .swiper-pagination-bullet-active {
             background: var(--poster-pink);
+            opacity: 1;
+            box-shadow: 0 0 12px var(--poster-pink);
         }
 
         /* --- TWO-SIDED HORIZONTAL SCROLL TIMELINE --- */
@@ -303,7 +326,7 @@
             overflow-y: hidden;
             -webkit-overflow-scrolling: touch;
             padding: 10px 15px 30px 15px;
-            scroll-behavior: smooth; /* For smooth manual jumps if needed */
+            scroll-behavior: smooth;
         }
 
         /* Custom Scrollbar for the timeline wrapper */
@@ -361,7 +384,7 @@
             left: 50%;
             margin-left: -2px;
             border-radius: 5px;
-            box-shadow: 0 0 10px var(--poster-pink);
+            box-shadow: 0 0 12px var(--poster-pink);
         }
 
         .timeline-item {
@@ -425,11 +448,11 @@
         .right .timeline-branch { left: 0; width: 40px; background: var(--poster-pink); box-shadow: 0 0 8px var(--poster-pink);}
 
         .schedule-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(31, 193, 209, 0.2);
+            background: rgba(8, 16, 24, 0.85);
+            border: 1px solid rgba(0, 229, 255, 0.22);
             border-radius: 15px;
             padding: 20px;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
             position: relative;
             z-index: 3;
@@ -438,8 +461,8 @@
         .schedule-card:hover {
             transform: translateY(-5px);
             border-color: var(--poster-pink);
-            box-shadow: 0 10px 25px rgba(209, 31, 183, 0.2);
-            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.25);
+            background: rgba(10, 24, 34, 0.9);
         }
 
         .schedule-time {
@@ -449,7 +472,8 @@
             font-size: 0.85rem;
             margin-bottom: 10px;
             display: inline-block;
-            background: rgba(209, 31, 183, 0.1);
+            background: rgba(0, 255, 136, 0.12);
+            border: 1px solid rgba(0, 255, 136, 0.25);
             padding: 5px 10px;
             border-radius: 6px;
         }
@@ -504,6 +528,7 @@
             text-transform: uppercase;
             margin-bottom: 25px;
             font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
         }
 
         .official-sponsor-container {
@@ -525,7 +550,7 @@
             top: -50%;
             width: 200%;
             height: 200%;
-            background-color: #399953;
+            background-color: #059669;
             background-repeat: no-repeat;
             background-size: 50% 50%, 50% 50%;
             background-position: 0 0, 100% 0, 100% 100%, 0 100%;
@@ -562,9 +587,9 @@
         }
 
         @keyframes glow-shift {
-            0% { box-shadow: inset 0 0 15px var(--poster-blue); }
-            50% { box-shadow: inset 0 0 30px var(--poster-purple); }
-            100% { box-shadow: inset 0 0 15px var(--poster-pink); }
+            0% { box-shadow: inset 0 0 20px var(--poster-blue); }
+            50% { box-shadow: inset 0 0 35px var(--poster-purple); }
+            100% { box-shadow: inset 0 0 20px var(--poster-pink); }
         }
 
         .official-logo {
@@ -625,9 +650,9 @@
 <body>
 
     <nav class="top-nav">
-        <a href="#" class="nav-logo">SYNAPSE <span style="color:var(--poster-pink)">26</span></a>
+        <a href="#" class="nav-logo">SYNAPSE <span style="color:var(--poster-mint)">26</span></a>
         <div style="display: flex; gap: 8px;">
-            <a href="events.html" class="nav-register-btn" style="background: linear-gradient(135deg, #1fc1d1, #741fd1);">LIVE STATUS</a>
+            <a href="events.html" class="nav-register-btn" style="background: rgba(0, 229, 255, 0.12); border: 1px solid var(--poster-cyan); color: var(--poster-cyan); box-shadow: 0 0 10px rgba(0, 229, 255, 0.25);">LIVE STATUS</a>
             <a href="https://synapse2026.github.io/registration.html" class="nav-register-btn">REGISTER NOW</a>
         </div>
     </nav>
@@ -873,12 +898,12 @@
         // Particles JS
         particlesJS("particles-js", {
             "particles": {
-                "number": { "value": 40 },
-                "color": { "value": ["#d11fb7", "#1fc1d1"] },
+                "number": { "value": 45 },
+                "color": { "value": ["#00ff88", "#00e5ff", "#a3e635"] },
                 "shape": { "type": "circle" },
-                "opacity": { "value": 0.4 },
+                "opacity": { "value": 0.35 },
                 "size": { "value": 2.5 },
-                "line_linked": { "enable": true, "distance": 120, "color": "#741fd1", "opacity": 0.3, "width": 1 },
+                "line_linked": { "enable": true, "distance": 120, "color": "#00e5ff", "opacity": 0.22, "width": 1 },
                 "move": { "enable": true, "speed": 1.5 }
             }
         });

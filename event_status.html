@@ -18,21 +18,24 @@
 
     <style>
         :root {
-            --bg-deep: #080811;
-            --bg-card: rgba(18, 18, 32, 0.85);
-            --bg-card-hover: rgba(28, 28, 48, 0.95);
-            --cyan: #1fc1d1;
-            --cyan-glow: rgba(31, 193, 209, 0.4);
-            --magenta: #d11fb7;
-            --magenta-glow: rgba(209, 31, 183, 0.4);
-            --gold: #ffea00;
-            --gold-glow: rgba(255, 234, 0, 0.4);
-            --green: #2ed573;
-            --green-glow: rgba(46, 213, 115, 0.4);
-            --orange: #ff9f1a;
-            --orange-glow: rgba(255, 159, 26, 0.4);
-            --muted: #8c8ca1;
-            --border-glass: rgba(255, 255, 255, 0.08);
+            --bg-deep: #04070c;
+            --bg-card: rgba(8, 16, 24, 0.88);
+            --bg-card-hover: rgba(12, 28, 40, 0.95);
+            --cyan: #00e5ff;
+            --cyan-glow: rgba(0, 229, 255, 0.45);
+            --magenta: #00ff88;
+            --magenta-glow: rgba(0, 255, 136, 0.45);
+            --mint: #00ff88;
+            --mint-glow: rgba(0, 255, 136, 0.45);
+            --teal: #059669;
+            --gold: #a3e635;
+            --gold-glow: rgba(163, 230, 53, 0.4);
+            --green: #00ff88;
+            --green-glow: rgba(0, 255, 136, 0.45);
+            --orange: #38ef7d;
+            --orange-glow: rgba(56, 239, 125, 0.4);
+            --muted: #7392a0;
+            --border-glass: rgba(0, 229, 255, 0.15);
             --radius-card: 18px;
             --safe-bottom: env(safe-area-inset-bottom, 20px);
         }
@@ -52,9 +55,12 @@
             padding-bottom: calc(80px + var(--safe-bottom));
             overflow-x: hidden;
             background-image: 
-                radial-gradient(circle at 10% 10%, rgba(31, 193, 209, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 90% 90%, rgba(209, 31, 183, 0.08) 0%, transparent 40%),
-                linear-gradient(180deg, #07070f 0%, #0d0d1a 100%);
+                radial-gradient(circle at 12% 12%, rgba(0, 255, 136, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 88% 88%, rgba(0, 229, 255, 0.08) 0%, transparent 45%),
+                linear-gradient(rgba(0, 229, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(180deg, #04070c 0%, #060d14 100%);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px, 100% 100%;
             background-attachment: fixed;
         }
 
@@ -63,12 +69,12 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(8, 8, 17, 0.88);
+            background: rgba(4, 7, 12, 0.90);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border-glass);
             padding: 12px 16px;
-            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.7);
         }
 
         .header-top-row {
@@ -244,10 +250,10 @@
         }
 
         .filter-chip.active {
-            background: linear-gradient(135deg, rgba(31, 193, 209, 0.25), rgba(209, 31, 183, 0.25));
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.25), rgba(0, 229, 255, 0.25));
             border-color: var(--cyan);
             color: #fff;
-            box-shadow: 0 0 12px rgba(31, 193, 209, 0.3);
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
         }
 
         /* --- STATS COUNTERS BAR --- */
@@ -640,7 +646,7 @@
             left: 0;
             width: 100vw;
             max-height: 88vh;
-            background: #0f0f1b;
+            background: #060d16;
             border-top: 2px solid var(--cyan);
             border-radius: 24px 24px 0 0;
             z-index: 1000;
@@ -649,7 +655,7 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.85);
         }
 
         .bottom-sheet.active {
@@ -986,15 +992,16 @@
             bottom: 0;
             left: 0;
             width: 100vw;
-            background: rgba(8, 8, 17, 0.92);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-top: 1px solid var(--border-glass);
+            background: rgba(4, 7, 12, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-top: 1px solid rgba(0, 229, 255, 0.2);
             padding: 10px 16px calc(10px + var(--safe-bottom));
             display: flex;
             align-items: center;
             justify-content: space-around;
             z-index: 90;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.6);
         }
 
         .nav-item {
@@ -1045,8 +1052,8 @@
         /* --- CERTIFICATE PORTAL & BANNER STYLES --- */
         .cert-hero-banner {
             margin: 12px 16px;
-            background: linear-gradient(135deg, rgba(255, 204, 0, 0.12), rgba(31, 193, 209, 0.12));
-            border: 1px solid rgba(255, 204, 0, 0.4);
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.12), rgba(0, 229, 255, 0.12));
+            border: 1px solid rgba(0, 229, 255, 0.35);
             border-radius: 14px;
             padding: 12px 14px;
             display: flex;
@@ -1058,19 +1065,19 @@
         }
         .cert-hero-banner:active {
             transform: scale(0.98);
-            border-color: var(--gold);
+            border-color: var(--mint);
         }
         .cert-hero-badge-icon {
             font-size: 1.8rem;
             flex-shrink: 0;
-            background: rgba(255, 204, 0, 0.15);
+            background: rgba(0, 255, 136, 0.15);
             width: 44px;
             height: 44px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid rgba(255, 204, 0, 0.3);
+            border: 1px solid rgba(0, 255, 136, 0.35);
         }
         .cert-hero-content {
             flex: 1;
@@ -1080,7 +1087,7 @@
             font-family: 'Orbitron', sans-serif;
             font-weight: 800;
             font-size: 0.82rem;
-            color: var(--gold);
+            color: var(--mint);
             letter-spacing: 0.8px;
             margin-bottom: 2px;
         }
@@ -1093,8 +1100,8 @@
             text-overflow: ellipsis;
         }
         .cert-hero-action {
-            background: var(--gold);
-            color: #000;
+            background: linear-gradient(135deg, var(--mint), var(--cyan));
+            color: #04070c;
             font-family: 'Orbitron', sans-serif;
             font-weight: 800;
             font-size: 0.68rem;
@@ -1103,7 +1110,7 @@
             padding: 8px 12px;
             letter-spacing: 0.5px;
             flex-shrink: 0;
-            box-shadow: 0 0 12px rgba(255, 204, 0, 0.4);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
             transition: all 0.3s ease;
         }
 
@@ -1132,7 +1139,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(4, 4, 10, 0.85);
+            background: rgba(4, 7, 12, 0.88);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             z-index: 1000;
@@ -1147,15 +1154,15 @@
             opacity: 1;
         }
         .cert-modal-card {
-            background: #0d0d1a;
-            border: 1px solid rgba(255, 204, 0, 0.35);
+            background: #060d16;
+            border: 1px solid rgba(0, 229, 255, 0.35);
             border-radius: 24px 24px 0 0;
             width: 100%;
             max-width: 560px;
             max-height: 88vh;
             overflow-y: auto;
             padding: 20px 18px calc(24px + var(--safe-bottom));
-            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.85);
             transform: translateY(100%);
             transition: transform 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
         }
