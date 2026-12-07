@@ -371,14 +371,16 @@
             width: 100%;
             max-width: 900px;
             margin: 20px auto 0 auto;
-            perspective: 1000px;
+            perspective: 1400px;
+            transform-style: preserve-3d;
+            overflow: visible;
         }
 
-        /* Central Glowing Trunk with flowing data stream */
+        /* Central Glowing Trunk with flowing data stream - the central vertical pole axis */
         .timeline::after {
             content: '';
             position: absolute;
-            width: 4px;
+            width: 6px;
             background: linear-gradient(180deg, 
                 var(--poster-blue) 0%, 
                 var(--poster-pink) 25%, 
@@ -389,10 +391,12 @@
             top: 0;
             bottom: 0;
             left: 50%;
-            margin-left: -2px;
+            margin-left: -3px;
             border-radius: 6px;
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.7), 0 0 30px rgba(0, 255, 136, 0.35);
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.8), 0 0 32px rgba(0, 255, 136, 0.4);
             animation: trunkFlow 6s linear infinite;
+            transform: translateZ(0);
+            z-index: 1;
         }
 
         @keyframes trunkFlow {
@@ -400,29 +404,59 @@
             100% { background-position: 0 400%; }
         }
 
+        /* Branches rotating 360° horizontally through the central vertical pole axis */
         .timeline-item {
-            padding: 20px 0;
+            padding: 24px 0;
             position: relative;
             width: 50%;
             opacity: 0; 
-            transition: all 1s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transition: opacity 0.8s ease;
+            transform-style: preserve-3d;
+            overflow: visible;
         }
 
         .timeline-item.left {
             left: 0;
             padding-right: 40px;
-            transform: translateX(-50px);
+            transform-origin: 100% 50%;
         }
 
         .timeline-item.right {
             left: 50%;
             padding-left: 40px;
-            transform: translateX(50px);
+            transform-origin: 0% 50%;
         }
 
         .timeline-item.in-view {
             opacity: 1;
-            transform: translateX(0);
+            animation: poleOrbit 16s linear infinite;
+        }
+
+        /* Hover pauses rotation on the branch so user can read smoothly */
+        .timeline-item:hover {
+            animation-play-state: paused !important;
+            z-index: 100;
+        }
+
+        /* Staggered spiral flow of branches around the central pole */
+        .timeline-item:nth-child(1) { animation-delay: 0s; }
+        .timeline-item:nth-child(2) { animation-delay: -1.6s; }
+        .timeline-item:nth-child(3) { animation-delay: -3.2s; }
+        .timeline-item:nth-child(4) { animation-delay: -4.8s; }
+        .timeline-item:nth-child(5) { animation-delay: -6.4s; }
+        .timeline-item:nth-child(6) { animation-delay: -8.0s; }
+        .timeline-item:nth-child(7) { animation-delay: -9.6s; }
+        .timeline-item:nth-child(8) { animation-delay: -11.2s; }
+        .timeline-item:nth-child(9) { animation-delay: -12.8s; }
+        .timeline-item:nth-child(10) { animation-delay: -14.4s; }
+
+        @keyframes poleOrbit {
+            0% {
+                transform: rotateY(0deg);
+            }
+            100% {
+                transform: rotateY(360deg);
+            }
         }
 
         /* Glowing Nodes with 3D Horizontally Rotating Orbital Rings */
@@ -683,75 +717,19 @@
             animation: beaconBlink 1.2s infinite;
         }
 
-        /* Entire Rectangle 3D Horizontal 360-degree Rotation */
+        /* Schedule Card inside the rotating branch */
         .schedule-card {
             position: relative;
             z-index: 3;
             transform-style: preserve-3d;
-            perspective: 1200px;
             cursor: pointer;
-            animation: rotateCard3DHoriz 12s linear infinite;
-            will-change: transform;
-            transition: box-shadow 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: visible;
         }
 
-        .right .schedule-card {
-            animation: rotateCard3DHorizRev 12s linear infinite;
-        }
-
-        /* Hover or Touch pauses rotation cleanly so user can read */
         .schedule-card:hover {
-            animation-play-state: paused !important;
-            box-shadow: 0 0 30px rgba(0, 255, 136, 0.35);
-        }
-
-        /* Staggered flow across the 10 rectangular cards */
-        .timeline-item:nth-child(1) .schedule-card { animation-delay: 0s; }
-        .timeline-item:nth-child(2) .schedule-card { animation-delay: -1.2s; }
-        .timeline-item:nth-child(3) .schedule-card { animation-delay: -2.4s; }
-        .timeline-item:nth-child(4) .schedule-card { animation-delay: -3.6s; }
-        .timeline-item:nth-child(5) .schedule-card { animation-delay: -4.8s; }
-        .timeline-item:nth-child(6) .schedule-card { animation-delay: -6.0s; }
-        .timeline-item:nth-child(7) .schedule-card { animation-delay: -7.2s; }
-        .timeline-item:nth-child(8) .schedule-card { animation-delay: -8.4s; }
-        .timeline-item:nth-child(9) .schedule-card { animation-delay: -9.6s; }
-        .timeline-item:nth-child(10) .schedule-card { animation-delay: -10.8s; }
-
-        /* 360-degree Horizontal 3D Rotation Keyframes */
-        @keyframes rotateCard3DHoriz {
-            0% {
-                transform: rotateY(0deg) translateZ(0px);
-            }
-            25% {
-                transform: rotateY(90deg) translateZ(22px) scale(0.96);
-            }
-            50% {
-                transform: rotateY(180deg) translateZ(0px);
-            }
-            75% {
-                transform: rotateY(270deg) translateZ(-22px) scale(0.96);
-            }
-            100% {
-                transform: rotateY(360deg) translateZ(0px);
-            }
-        }
-
-        @keyframes rotateCard3DHorizRev {
-            0% {
-                transform: rotateY(360deg) translateZ(0px);
-            }
-            25% {
-                transform: rotateY(270deg) translateZ(22px) scale(0.96);
-            }
-            50% {
-                transform: rotateY(180deg) translateZ(0px);
-            }
-            75% {
-                transform: rotateY(90deg) translateZ(-22px) scale(0.96);
-            }
-            100% {
-                transform: rotateY(0deg) translateZ(0px);
-            }
+            transform: scale(1.03);
+            box-shadow: 0 0 35px rgba(0, 255, 136, 0.45);
         }
 
         /* Dual-Faced 3D Rectangle Card Faces */
@@ -1108,11 +1086,11 @@
     <section class="schedule-section">
         <h2 class="section-title">Event <span>Schedule</span></h2>
         
-        <!-- Interactive 3D 360° Horizontal Rotation Control -->
+        <!-- Interactive 3D 360° Central Pole Rotation Control -->
         <div class="schedule-controls text-center mb-4">
             <button id="toggle3DRotationBtn" class="schedule-3d-btn" type="button" onclick="toggle3DRotation()">
                 <span class="btn-pulse-dot"></span>
-                <span id="toggle3DLabel">3D 360° HORIZONTAL ROTATION: ACTIVE</span>
+                <span id="toggle3DLabel">3D 360° CENTRAL POLE ROTATION: ACTIVE</span>
             </button>
         </div>
 
@@ -1447,20 +1425,20 @@
             },
         });
 
-        // Toggle 3D 360° Horizontal Rotation of Schedule Cards
+        // Toggle 3D 360° Central Pole Rotation of Schedule Tree Branches
         function toggle3DRotation() {
-            const cards = document.querySelectorAll('.schedule-card');
+            const items = document.querySelectorAll('.timeline-item');
             const btn = document.getElementById('toggle3DRotationBtn');
             const label = document.getElementById('toggle3DLabel');
             if (!btn || !label) return;
             
             const isCurrentlyPaused = btn.classList.contains('paused');
             if (isCurrentlyPaused) {
-                cards.forEach(card => card.style.animationPlayState = 'running');
+                items.forEach(item => item.style.animationPlayState = 'running');
                 btn.classList.remove('paused');
-                label.innerText = '3D 360° HORIZONTAL ROTATION: ACTIVE';
+                label.innerText = '3D 360° CENTRAL POLE ROTATION: ACTIVE';
             } else {
-                cards.forEach(card => card.style.animationPlayState = 'paused');
+                items.forEach(item => item.style.animationPlayState = 'paused');
                 btn.classList.add('paused');
                 label.innerText = '3D ROTATION: PAUSED (CLICK TO RESUME)';
             }
