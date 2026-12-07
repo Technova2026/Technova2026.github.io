@@ -565,18 +565,20 @@
             padding: 22px;
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden !important;
+            -webkit-backface-visibility: hidden !important;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
             border: 1px solid rgba(0, 229, 255, 0.28);
             position: relative;
-            overflow: hidden;
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
         }
 
         .schedule-card-front {
             position: relative;
-            background: rgba(8, 16, 24, 0.92);
-            transform: rotateY(0deg);
+            background: rgba(7, 14, 22, 0.96);
+            transform: rotateY(0deg) translateZ(1px);
+            -webkit-transform: rotateY(0deg) translateZ(1px);
         }
 
         .schedule-card-back {
@@ -585,59 +587,80 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(6, 20, 30, 0.96);
+            background: rgba(6, 18, 26, 0.98);
             border-color: rgba(0, 255, 136, 0.38);
-            transform: rotateY(180deg);
+            transform: rotateY(180deg) translateZ(1px);
+            -webkit-transform: rotateY(180deg) translateZ(1px);
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
 
-        /* Dynamic Holographic Specular Light Sheen */
+        /* Dynamic Holographic Specular Light Sheen - naturally clipped by border-radius without overflow:hidden */
         .schedule-card-face::after {
             content: '';
             position: absolute;
-            top: -60%;
-            left: -160%;
-            width: 75%;
-            height: 220%;
-            background: linear-gradient(
-                115deg,
-                transparent 0%,
-                rgba(0, 229, 255, 0.04) 25%,
-                rgba(0, 229, 255, 0.28) 45%,
-                rgba(255, 255, 255, 0.7) 50%,
-                rgba(0, 255, 136, 0.32) 55%,
-                transparent 80%
-            );
-            transform: rotate(25deg);
+            inset: 0;
+            border-radius: 16px;
             pointer-events: none;
-            z-index: 10;
+            z-index: 3;
+            background: linear-gradient(
+                120deg,
+                transparent 0%,
+                transparent 35%,
+                rgba(0, 229, 255, 0.08) 42%,
+                rgba(255, 255, 255, 0.7) 50%,
+                rgba(0, 255, 136, 0.25) 58%,
+                transparent 65%,
+                transparent 100%
+            );
+            background-size: 260% 260%;
+            background-position: 160% 160%;
             opacity: 0;
-            animation: holoSheen 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        }
-
-        .schedule-card-back::after {
-            animation-delay: 2.5s; /* Alternate sheen between front and back faces */
+            animation: holoSheen 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
         }
 
         @keyframes holoSheen {
-            0%, 20% {
-                left: -160%;
+            0%, 15% {
+                background-position: 160% 160%;
                 opacity: 0;
             }
-            25% {
-                opacity: 0.9;
+            20% {
+                opacity: 0.85;
             }
-            52% {
-                left: 190%;
-                opacity: 0.9;
+            45% {
+                background-position: -40% -40%;
+                opacity: 0.85;
             }
-            58%, 100% {
-                left: 190%;
+            50%, 100% {
+                background-position: -40% -40%;
                 opacity: 0;
             }
         }
+
+        /* Different Holographic Light Sheen Timings on Different Boxes */
+        .timeline-item:nth-child(1) .schedule-card-face::after { animation-duration: 4.2s; animation-delay: 0.2s; }
+        .timeline-item:nth-child(2) .schedule-card-face::after { animation-duration: 5.5s; animation-delay: 2.1s; }
+        .timeline-item:nth-child(3) .schedule-card-face::after { animation-duration: 3.8s; animation-delay: 1.0s; }
+        .timeline-item:nth-child(4) .schedule-card-face::after { animation-duration: 6.2s; animation-delay: 3.4s; }
+        .timeline-item:nth-child(5) .schedule-card-face::after { animation-duration: 4.6s; animation-delay: 0.6s; }
+        .timeline-item:nth-child(6) .schedule-card-face::after { animation-duration: 5.2s; animation-delay: 2.8s; }
+        .timeline-item:nth-child(7) .schedule-card-face::after { animation-duration: 4.0s; animation-delay: 1.5s; }
+        .timeline-item:nth-child(8) .schedule-card-face::after { animation-duration: 5.9s; animation-delay: 4.0s; }
+        .timeline-item:nth-child(9) .schedule-card-face::after { animation-duration: 4.7s; animation-delay: 0.8s; }
+        .timeline-item:nth-child(10) .schedule-card-face::after { animation-duration: 5.4s; animation-delay: 3.0s; }
+
+        /* Reverse Face Sheen Timing Offsets */
+        .timeline-item:nth-child(1) .schedule-card-back::after { animation-delay: 2.3s; }
+        .timeline-item:nth-child(2) .schedule-card-back::after { animation-delay: 4.8s; }
+        .timeline-item:nth-child(3) .schedule-card-back::after { animation-delay: 2.9s; }
+        .timeline-item:nth-child(4) .schedule-card-back::after { animation-delay: 6.5s; }
+        .timeline-item:nth-child(5) .schedule-card-back::after { animation-delay: 2.8s; }
+        .timeline-item:nth-child(6) .schedule-card-back::after { animation-delay: 5.4s; }
+        .timeline-item:nth-child(7) .schedule-card-back::after { animation-delay: 3.5s; }
+        .timeline-item:nth-child(8) .schedule-card-back::after { animation-delay: 7.0s; }
+        .timeline-item:nth-child(9) .schedule-card-back::after { animation-delay: 3.1s; }
+        .timeline-item:nth-child(10) .schedule-card-back::after { animation-delay: 5.6s; }
 
         /* Subtle glowing top accent lines */
         .schedule-card-front::before, .schedule-card-back::before {
@@ -651,6 +674,7 @@
             opacity: 0.85;
             box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
             transition: 0.3s;
+            z-index: 4;
         }
 
         .schedule-card-back::before {
@@ -683,6 +707,8 @@
         }
 
         .schedule-time {
+            position: relative;
+            z-index: 6;
             color: var(--poster-pink);
             font-family: 'Orbitron', sans-serif;
             font-weight: 700;
@@ -715,6 +741,8 @@
         }
 
         .schedule-title {
+            position: relative;
+            z-index: 6;
             font-size: 1.25rem;
             font-weight: bold;
             color: white;
@@ -723,6 +751,8 @@
         }
 
         .schedule-venue {
+            position: relative;
+            z-index: 6;
             color: #a0a0a0;
             font-size: 0.9rem;
             display: flex;
@@ -824,6 +854,10 @@
 
             .schedule-card-face {
                 padding: 12px 10px;
+                border-radius: 12px;
+            }
+
+            .schedule-card-face::after {
                 border-radius: 12px;
             }
 
