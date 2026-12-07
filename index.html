@@ -432,8 +432,16 @@
             animation: poleOrbit 16s linear infinite;
         }
 
-        /* Hover pauses rotation on the branch so user can read smoothly */
-        .timeline-item:hover {
+        /* Hover pauses rotation on desktop with mouse pointer */
+        @media (hover: hover) and (pointer: fine) {
+            .timeline-item:hover {
+                animation-play-state: paused;
+                z-index: 100;
+            }
+        }
+
+        /* Temporary pause when clicked/tapped (auto-resumes after 5 seconds) */
+        .timeline-item.paused-manual {
             animation-play-state: paused !important;
             z-index: 100;
         }
@@ -586,22 +594,6 @@
             background: linear-gradient(90deg, transparent, var(--poster-pink), transparent);
         }
 
-        .card-back-badge {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--poster-pink);
-            letter-spacing: 1.5px;
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .card-back-badge::before {
-            content: '⚡';
-            color: var(--poster-blue);
-        }
 
         .card-back-action {
             display: inline-flex;
@@ -804,12 +796,6 @@
                 flex-shrink: 0;
             }
 
-            .card-back-badge {
-                font-size: 0.58rem;
-                letter-spacing: 1px;
-                margin-bottom: 4px;
-                gap: 4px;
-            }
 
             .card-back-action {
                 font-size: 0.65rem;
@@ -1043,7 +1029,7 @@
                             </div>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
-                            <div class="card-back-badge">SYNAPSE 2026 // NODE 01</div>
+                            <span class="schedule-time">09:00 AM to 04:00 PM</span>
                             <div class="schedule-title">Project Expo</div>
                             <div class="schedule-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
@@ -1066,7 +1052,7 @@
                             </div>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
-                            <div class="card-back-badge">SYNAPSE 2026 // NODE 02</div>
+                            <span class="schedule-time">10:00 AM to 11:00 AM</span>
                             <div class="schedule-title">Pixel Clash</div>
                             <div class="schedule-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
@@ -1089,7 +1075,7 @@
                             </div>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
-                            <div class="card-back-badge">SYNAPSE 2026 // NODE 03</div>
+                            <span class="schedule-time">10:00 AM to 12:00 PM</span>
                             <div class="schedule-title">Glow Craft</div>
                             <div class="schedule-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
@@ -1112,7 +1098,7 @@
                             </div>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
-                            <div class="card-back-badge">SYNAPSE 2026 // NODE 04</div>
+                            <span class="schedule-time">10:00 AM to 12:00 PM</span>
                             <div class="schedule-title">TrailBlaze : Decode the Clues</div>
                             <div class="schedule-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
@@ -1135,7 +1121,7 @@
                             </div>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
-                            <div class="card-back-badge">SYNAPSE 2026 // NODE 05</div>
+                            <span class="schedule-time">10:00 AM to 01:00 PM</span>
                             <div class="schedule-title">Play Villa</div>
                             <div class="schedule-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
@@ -1158,7 +1144,7 @@
                             </div>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
-                            <div class="card-back-badge">SYNAPSE 2026 // NODE 06</div>
+                            <span class="schedule-time">11:00 AM to 04:00 PM</span>
                             <div class="schedule-title">The Titan Trials</div>
                             <div class="schedule-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
@@ -1181,7 +1167,7 @@
                             </div>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
-                            <div class="card-back-badge">SYNAPSE 2026 // NODE 07</div>
+                            <span class="schedule-time">11:30 AM</span>
                             <div class="schedule-title">Idea Forum: Seminar</div>
                             <div class="schedule-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
@@ -1204,7 +1190,7 @@
                             </div>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
-                            <div class="card-back-badge">SYNAPSE 2026 // NODE 08</div>
+                            <span class="schedule-time">01:00 PM to 02:00 PM</span>
                             <div class="schedule-title">Brain2Bot</div>
                             <div class="schedule-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
@@ -1227,7 +1213,7 @@
                             </div>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
-                            <div class="card-back-badge">SYNAPSE 2026 // NODE 09</div>
+                            <span class="schedule-time">01:00 PM to 03:00 PM</span>
                             <div class="schedule-title">ReverseX</div>
                             <div class="schedule-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
@@ -1250,7 +1236,7 @@
                             </div>
                         </div>
                         <div class="schedule-card-face schedule-card-back">
-                            <div class="card-back-badge">SYNAPSE 2026 // NODE 10</div>
+                            <span class="schedule-time">02:00 PM to 04:00 PM</span>
                             <div class="schedule-title">InnoSense</div>
                             <div class="schedule-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
@@ -1344,7 +1330,7 @@
         });
 
 
-        // Timeline Scroll Animation Observer (Vertical Scroll)
+        // Timeline Scroll Animation Observer & 5-Second Click Pause Controller
         document.addEventListener("DOMContentLoaded", function() {
             const timelineItems = document.querySelectorAll('.timeline-item');
             
@@ -1360,6 +1346,35 @@
 
             timelineItems.forEach(item => {
                 observer.observe(item);
+
+                // Auto-resume after 5 seconds when card or "Explore Event" is clicked/tapped
+                let pauseTimer = null;
+                const pauseForFiveSeconds = () => {
+                    if (pauseTimer) clearTimeout(pauseTimer);
+                    
+                    item.classList.add('paused-manual');
+                    item.style.setProperty('animation-play-state', 'paused', 'important');
+
+                    pauseTimer = setTimeout(() => {
+                        item.classList.remove('paused-manual');
+                        item.style.removeProperty('animation-play-state');
+                        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+                            document.activeElement.blur();
+                        }
+                        pauseTimer = null;
+                    }, 5000);
+                };
+
+                item.addEventListener('click', pauseForFiveSeconds);
+                item.addEventListener('touchend', pauseForFiveSeconds, { passive: true });
+            });
+
+            // Ensure cards resume when navigating back from events page
+            window.addEventListener('pageshow', () => {
+                timelineItems.forEach(item => {
+                    item.classList.remove('paused-manual');
+                    item.style.removeProperty('animation-play-state');
+                });
             });
         });
 
