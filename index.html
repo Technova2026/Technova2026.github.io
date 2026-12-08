@@ -1751,6 +1751,20 @@
                             <feMergeNode in="SourceGraphic"/>
                         </feMerge>
                     </filter>
+                    <filter id="glowWhite" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                    <filter id="glowBlue" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
 
                     <!-- Map Clip to Keep Routes Within Screenshot Frame -->
                     <clipPath id="mapBoundsClip">
@@ -1758,6 +1772,11 @@
                     </clipPath>
 
                     <!-- Vehicle Headlight Cones -->
+                    <linearGradient id="headlightAmber" x1="0%" y1="50%" x2="100%" y2="50%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                        <stop offset="35%" stop-color="#fbbf24" stop-opacity="0.85"/>
+                        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                    </linearGradient>
                     <linearGradient id="headlightCyan" x1="0%" y1="50%" x2="100%" y2="50%">
                         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
                         <stop offset="30%" stop-color="#00e5ff" stop-opacity="0.75"/>
@@ -1802,9 +1821,11 @@
                 <!-- 4. REAL ROAD & RAILWAY PATHS OVERLAY (EXACT GPS GEOMETRY) -->
                 <g clip-path="url(#mapBoundsClip)">
 
-                <!-- Southern Railway Track (Pink/Red Neon Track) -->
-                <path d="M 1056.3,1250.8 L 1050.5,1235.9 L 1044.7,1221.0 L 1038.8,1206.1 L 1033.0,1191.2 L 1027.2,1176.3 L 1021.4,1161.4 L 1015.5,1146.5 L 1009.7,1131.6 L 1003.9,1116.7 L 998.1,1101.8 L 992.2,1086.9 L 986.4,1072.0 L 980.6,1057.1 L 974.8,1042.3 L 968.9,1027.4 L 963.1,1012.5 L 957.3,997.6 L 951.5,982.7 L 945.6,967.8 L 939.8,952.9 L 934.0,938.0 L 928.2,923.1 L 922.3,908.2 L 916.5,893.3 L 912.9,881.5 L 909.4,869.7 L 905.8,857.8 L 902.2,846.0 L 898.6,834.2 L 895.0,822.4 L 891.5,810.5 L 887.8,798.7 L 884.1,785.2 L 880.4,771.7 L 876.8,758.1 L 873.1,744.7 L 869.3,731.2 L 865.7,717.7 L 862.0,704.2 L 858.3,690.7 L 855.3,675.8 L 852.4,660.9 L 849.5,646.0 L 846.6,631.1 L 843.7,616.2 L 840.8,601.3 L 837.9,586.4 L 835.0,571.5 L 832.0,556.6 L 829.1,541.7 L 826.2,526.8 L 823.3,511.9 L 820.4,497.0 L 817.5,482.1 L 814.6,467.2 L 811.7,452.3 L 809.9,439.9 L 808.2,427.5 L 806.4,415.0 L 804.7,402.6 L 802.8,390.2 L 801.0,377.7 L 799.3,365.3 L 797.6,352.9 L 790.6,331.1 L 783.6,309.3 L 776.6,287.4 L 769.6,265.6 L 762.7,243.7 L 755.7,221.8 L 748.7,200.0 L 741.7,178.2 L 730.1,148.7 L 718.4,119.3 L 706.8,89.9 L 695.3,60.4 L 683.6,31.1 L 672.0,1.6 L 660.3,-27.8 L 648.7,-57.2" fill="none" stroke="rgba(255, 0, 85, 0.25)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-                <path id="railTrackPath" d="M 1056.3,1250.8 L 1050.5,1235.9 L 1044.7,1221.0 L 1038.8,1206.1 L 1033.0,1191.2 L 1027.2,1176.3 L 1021.4,1161.4 L 1015.5,1146.5 L 1009.7,1131.6 L 1003.9,1116.7 L 998.1,1101.8 L 992.2,1086.9 L 986.4,1072.0 L 980.6,1057.1 L 974.8,1042.3 L 968.9,1027.4 L 963.1,1012.5 L 957.3,997.6 L 951.5,982.7 L 945.6,967.8 L 939.8,952.9 L 934.0,938.0 L 928.2,923.1 L 922.3,908.2 L 916.5,893.3 L 912.9,881.5 L 909.4,869.7 L 905.8,857.8 L 902.2,846.0 L 898.6,834.2 L 895.0,822.4 L 891.5,810.5 L 887.8,798.7 L 884.1,785.2 L 880.4,771.7 L 876.8,758.1 L 873.1,744.7 L 869.3,731.2 L 865.7,717.7 L 862.0,704.2 L 858.3,690.7 L 855.3,675.8 L 852.4,660.9 L 849.5,646.0 L 846.6,631.1 L 843.7,616.2 L 840.8,601.3 L 837.9,586.4 L 835.0,571.5 L 832.0,556.6 L 829.1,541.7 L 826.2,526.8 L 823.3,511.9 L 820.4,497.0 L 817.5,482.1 L 814.6,467.2 L 811.7,452.3 L 809.9,439.9 L 808.2,427.5 L 806.4,415.0 L 804.7,402.6 L 802.8,390.2 L 801.0,377.7 L 799.3,365.3 L 797.6,352.9 L 790.6,331.1 L 783.6,309.3 L 776.6,287.4 L 769.6,265.6 L 762.7,243.7 L 755.7,221.8 L 748.7,200.0 L 741.7,178.2 L 730.1,148.7 L 718.4,119.3 L 706.8,89.9 L 695.3,60.4 L 683.6,31.1 L 672.0,1.6 L 660.3,-27.8 L 648.7,-57.2" fill="none" stroke="#ff0055" stroke-width="3.5" stroke-dasharray="8 5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowPink)"/>
+                <!-- Southern Railway Track (Multi-layer Authentic Railway Line with Ballast & Sleepers) -->
+                <path d="M 1056.3,1250.8 L 1050.5,1235.9 L 1044.7,1221.0 L 1038.8,1206.1 L 1033.0,1191.2 L 1027.2,1176.3 L 1021.4,1161.4 L 1015.5,1146.5 L 1009.7,1131.6 L 1003.9,1116.7 L 998.1,1101.8 L 992.2,1086.9 L 986.4,1072.0 L 980.6,1057.1 L 974.8,1042.3 L 968.9,1027.4 L 963.1,1012.5 L 957.3,997.6 L 951.5,982.7 L 945.6,967.8 L 939.8,952.9 L 934.0,938.0 L 928.2,923.1 L 922.3,908.2 L 916.5,893.3 L 912.9,881.5 L 909.4,869.7 L 905.8,857.8 L 902.2,846.0 L 898.6,834.2 L 895.0,822.4 L 891.5,810.5 L 887.8,798.7 L 884.1,785.2 L 880.4,771.7 L 876.8,758.1 L 873.1,744.7 L 869.3,731.2 L 865.7,717.7 L 862.0,704.2 L 858.3,690.7 L 855.3,675.8 L 852.4,660.9 L 849.5,646.0 L 846.6,631.1 L 843.7,616.2 L 840.8,601.3 L 837.9,586.4 L 835.0,571.5 L 832.0,556.6 L 829.1,541.7 L 826.2,526.8 L 823.3,511.9 L 820.4,497.0 L 817.5,482.1 L 814.6,467.2 L 811.7,452.3 L 809.9,439.9 L 808.2,427.5 L 806.4,415.0 L 804.7,402.6 L 802.8,390.2 L 801.0,377.7 L 799.3,365.3 L 797.6,352.9 L 790.6,331.1 L 783.6,309.3 L 776.6,287.4 L 769.6,265.6 L 762.7,243.7 L 755.7,221.8 L 748.7,200.0 L 741.7,178.2 L 730.1,148.7 L 718.4,119.3 L 706.8,89.9 L 695.3,60.4 L 683.6,31.1 L 672.0,1.6 L 660.3,-27.8 L 648.7,-57.2" fill="none" stroke="rgba(244, 63, 94, 0.22)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 1056.3,1250.8 L 1050.5,1235.9 L 1044.7,1221.0 L 1038.8,1206.1 L 1033.0,1191.2 L 1027.2,1176.3 L 1021.4,1161.4 L 1015.5,1146.5 L 1009.7,1131.6 L 1003.9,1116.7 L 998.1,1101.8 L 992.2,1086.9 L 986.4,1072.0 L 980.6,1057.1 L 974.8,1042.3 L 968.9,1027.4 L 963.1,1012.5 L 957.3,997.6 L 951.5,982.7 L 945.6,967.8 L 939.8,952.9 L 934.0,938.0 L 928.2,923.1 L 922.3,908.2 L 916.5,893.3 L 912.9,881.5 L 909.4,869.7 L 905.8,857.8 L 902.2,846.0 L 898.6,834.2 L 895.0,822.4 L 891.5,810.5 L 887.8,798.7 L 884.1,785.2 L 880.4,771.7 L 876.8,758.1 L 873.1,744.7 L 869.3,731.2 L 865.7,717.7 L 862.0,704.2 L 858.3,690.7 L 855.3,675.8 L 852.4,660.9 L 849.5,646.0 L 846.6,631.1 L 843.7,616.2 L 840.8,601.3 L 837.9,586.4 L 835.0,571.5 L 832.0,556.6 L 829.1,541.7 L 826.2,526.8 L 823.3,511.9 L 820.4,497.0 L 817.5,482.1 L 814.6,467.2 L 811.7,452.3 L 809.9,439.9 L 808.2,427.5 L 806.4,415.0 L 804.7,402.6 L 802.8,390.2 L 801.0,377.7 L 799.3,365.3 L 797.6,352.9 L 790.6,331.1 L 783.6,309.3 L 776.6,287.4 L 769.6,265.6 L 762.7,243.7 L 755.7,221.8 L 748.7,200.0 L 741.7,178.2 L 730.1,148.7 L 718.4,119.3 L 706.8,89.9 L 695.3,60.4 L 683.6,31.1 L 672.0,1.6 L 660.3,-27.8 L 648.7,-57.2" fill="none" stroke="rgba(15, 23, 42, 0.9)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 1056.3,1250.8 L 1050.5,1235.9 L 1044.7,1221.0 L 1038.8,1206.1 L 1033.0,1191.2 L 1027.2,1176.3 L 1021.4,1161.4 L 1015.5,1146.5 L 1009.7,1131.6 L 1003.9,1116.7 L 998.1,1101.8 L 992.2,1086.9 L 986.4,1072.0 L 980.6,1057.1 L 974.8,1042.3 L 968.9,1027.4 L 963.1,1012.5 L 957.3,997.6 L 951.5,982.7 L 945.6,967.8 L 939.8,952.9 L 934.0,938.0 L 928.2,923.1 L 922.3,908.2 L 916.5,893.3 L 912.9,881.5 L 909.4,869.7 L 905.8,857.8 L 902.2,846.0 L 898.6,834.2 L 895.0,822.4 L 891.5,810.5 L 887.8,798.7 L 884.1,785.2 L 880.4,771.7 L 876.8,758.1 L 873.1,744.7 L 869.3,731.2 L 865.7,717.7 L 862.0,704.2 L 858.3,690.7 L 855.3,675.8 L 852.4,660.9 L 849.5,646.0 L 846.6,631.1 L 843.7,616.2 L 840.8,601.3 L 837.9,586.4 L 835.0,571.5 L 832.0,556.6 L 829.1,541.7 L 826.2,526.8 L 823.3,511.9 L 820.4,497.0 L 817.5,482.1 L 814.6,467.2 L 811.7,452.3 L 809.9,439.9 L 808.2,427.5 L 806.4,415.0 L 804.7,402.6 L 802.8,390.2 L 801.0,377.7 L 799.3,365.3 L 797.6,352.9 L 790.6,331.1 L 783.6,309.3 L 776.6,287.4 L 769.6,265.6 L 762.7,243.7 L 755.7,221.8 L 748.7,200.0 L 741.7,178.2 L 730.1,148.7 L 718.4,119.3 L 706.8,89.9 L 695.3,60.4 L 683.6,31.1 L 672.0,1.6 L 660.3,-27.8 L 648.7,-57.2" fill="none" stroke="rgba(255, 255, 255, 0.75)" stroke-width="6.5" stroke-dasharray="2.5 5.5" stroke-linecap="butt" stroke-linejoin="round"/>
+                <path id="railTrackPath" d="M 1056.3,1250.8 L 1050.5,1235.9 L 1044.7,1221.0 L 1038.8,1206.1 L 1033.0,1191.2 L 1027.2,1176.3 L 1021.4,1161.4 L 1015.5,1146.5 L 1009.7,1131.6 L 1003.9,1116.7 L 998.1,1101.8 L 992.2,1086.9 L 986.4,1072.0 L 980.6,1057.1 L 974.8,1042.3 L 968.9,1027.4 L 963.1,1012.5 L 957.3,997.6 L 951.5,982.7 L 945.6,967.8 L 939.8,952.9 L 934.0,938.0 L 928.2,923.1 L 922.3,908.2 L 916.5,893.3 L 912.9,881.5 L 909.4,869.7 L 905.8,857.8 L 902.2,846.0 L 898.6,834.2 L 895.0,822.4 L 891.5,810.5 L 887.8,798.7 L 884.1,785.2 L 880.4,771.7 L 876.8,758.1 L 873.1,744.7 L 869.3,731.2 L 865.7,717.7 L 862.0,704.2 L 858.3,690.7 L 855.3,675.8 L 852.4,660.9 L 849.5,646.0 L 846.6,631.1 L 843.7,616.2 L 840.8,601.3 L 837.9,586.4 L 835.0,571.5 L 832.0,556.6 L 829.1,541.7 L 826.2,526.8 L 823.3,511.9 L 820.4,497.0 L 817.5,482.1 L 814.6,467.2 L 811.7,452.3 L 809.9,439.9 L 808.2,427.5 L 806.4,415.0 L 804.7,402.6 L 802.8,390.2 L 801.0,377.7 L 799.3,365.3 L 797.6,352.9 L 790.6,331.1 L 783.6,309.3 L 776.6,287.4 L 769.6,265.6 L 762.7,243.7 L 755.7,221.8 L 748.7,200.0 L 741.7,178.2 L 730.1,148.7 L 718.4,119.3 L 706.8,89.9 L 695.3,60.4 L 683.6,31.1 L 672.0,1.6 L 660.3,-27.8 L 648.7,-57.2" fill="none" stroke="#ff2a6d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowPink)"/>
 
                 <!-- TKQ Station to Campus Feeder Route (Cyan Neon Road) -->
                 <path d="M 884.1,798.7 L 884.1,800.0 L 884.0,802.7 L 884.4,804.7 L 884.7,807.2 L 884.8,809.7 L 885.4,809.7 L 888.2,810.1 L 889.5,814.3 L 890.6,814.8 L 891.2,814.6 L 891.9,814.6 L 901.7,814.4 L 901.6,810.6 L 901.8,809.9 L 902.4,808.8 L 906.0,804.4 L 906.8,803.1 L 907.2,802.4 L 907.2,801.5 L 907.1,790.9 L 907.2,788.8 L 907.4,788.3 L 907.8,787.8 L 908.0,787.6 L 908.7,787.3 L 909.6,787.0 L 910.2,786.7 L 911.1,786.6 L 911.8,786.6 L 914.1,786.7 L 916.5,787.0 L 919.0,786.9 L 921.4,787.1 L 924.3,787.2 L 924.7,787.2 L 926.1,787.5 L 928.3,787.5 L 929.1,787.5 L 931.3,787.6 L 933.5,787.7 L 935.1,787.7 L 935.6,787.7 L 937.1,787.8 L 939.7,787.9 L 939.8,787.9 L 942.0,788.2 L 943.9,788.3 L 946.0,788.5 L 947.8,788.7 L 949.2,788.8 L 950.6,788.8 L 951.3,788.8 L 952.2,788.8 L 952.9,788.8 L 956.9,788.9 L 957.5,788.9 L 958.5,788.9 L 960.5,788.9 L 964.4,788.9 L 965.0,788.8 L 965.4,788.8 L 965.9,788.7 L 966.4,788.2 L 966.6,787.6 L 967.2,785.7 L 968.0,774.4 L 968.1,773.4 L 969.4,764.9 L 969.3,759.8 L 968.5,752.8 L 968.2,750.8 L 965.2,729.8 L 964.7,727.4 L 962.8,715.1 L 962.4,713.2 L 959.7,702.0 L 959.3,700.0 L 958.9,698.6 L 957.1,691.0 L 956.6,688.7 L 956.2,687.2 L 955.2,684.0 L 954.0,681.2 L 953.2,679.1 L 953.0,678.5 L 951.5,675.0 L 951.1,673.5 L 949.1,667.9 L 948.7,666.5 L 946.2,659.1 L 946.1,658.8 L 943.7,651.0 L 942.0,646.6 L 941.4,644.7 L 939.7,640.4 L 937.4,635.5 L 936.2,633.2 L 931.9,625.7 L 930.4,622.6 L 928.6,619.2 L 927.1,615.5 L 926.8,614.5 L 925.5,610.6 L 925.0,608.9 L 924.2,605.2 L 923.7,602.6 L 923.0,599.8 L 922.3,596.4 L 922.1,595.5 L 921.8,593.6 L 921.1,589.3 L 920.8,587.6 L 919.9,584.3 L 919.8,583.5 L 918.8,579.7 L 918.0,575.1 L 917.8,573.5 L 917.4,572.3 L 916.9,568.7 L 916.4,565.3 L 913.2,546.8 L 913.0,545.1 L 912.7,542.5 L 909.4,527.1 L 908.2,521.6 L 907.5,518.7 L 907.0,516.1 L 905.6,511.2 L 901.0,495.6 L 900.8,494.8" fill="none" stroke="rgba(0, 229, 255, 0.25)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1816,54 +1837,94 @@
 
                 <!-- 5. ANIMATED VEHICLES MOVING PRECISELY ALONG ACTUAL MAP PATHS -->
 
-                <!-- Vehicle 1: Cyber Express Train with Engine + 2 Passenger Bogies (South -> North along railTrackPath) -->
+                <!-- Vehicle 1: Express Train with Engine + 2 Passenger Bogies (Vande Bharat Livery: White/Royal Blue/Amber) -->
+                <!-- Stops at Trikaripur Railway Station (TKQ) for exactly 3 seconds, synchronizing departures -->
                 <g>
-                    <animateMotion dur="14s" repeatCount="indefinite" rotate="auto">
+                    <animateMotion dur="16s" repeatCount="indefinite" rotate="auto"
+                        calcMode="linear"
+                        keyTimes="0; 0.281; 0.469; 1"
+                        keyPoints="0; 0.351; 0.351; 1">
                         <mpath href="#railTrackPath"/>
                     </animateMotion>
-                    <!-- Forward Headlight Beam -->
-                    <polygon points="44,0 85,-16 85,16" fill="url(#headlightPink)" opacity="0.75"/>
 
-                    <!-- 1. Engine / Locomotive (Front) -->
-                    <rect x="6" y="-8" width="38" height="16" rx="3" fill="#08040d" stroke="#ff0055" stroke-width="2.2" filter="url(#glowPink)"/>
-                    <path d="M 44,0 L 38,-8 L 38,8 Z" fill="#ff0055"/>
-                    <rect x="29" y="-6" width="7" height="12" rx="1.5" fill="#ff0055" opacity="0.95"/>
-                    <rect x="18" y="-5" width="8" height="10" rx="1" fill="#00e5ff" opacity="0.75"/>
-                    <rect x="8" y="-5" width="8" height="10" rx="1" fill="#00e5ff" opacity="0.75"/>
-                    <circle cx="43" cy="0" r="2.5" fill="#ffffff" filter="url(#glowPink)"/>
+                    <!-- Forward Headlight Beam (High-power Warm Amber Cone) -->
+                    <polygon points="44,0 95,-18 95,18" fill="url(#headlightAmber)" opacity="0.85"/>
+
+                    <!-- 1. Engine / Locomotive (Front) in Crisp Aerodynamic White & Royal Blue -->
+                    <!-- Main Body Shell -->
+                    <rect x="6" y="-8" width="38" height="16" rx="3.5" fill="#ffffff" stroke="#1d4ed8" stroke-width="2" filter="url(#glowWhite)"/>
+                    <!-- Aerodynamic Streamlined Nose Cone -->
+                    <path d="M 44,0 L 38,-8 L 38,8 Z" fill="#2563eb"/>
+                    <path d="M 44,0 L 40,-4 L 40,4 Z" fill="#fbbf24"/>
+                    <!-- Cab Windshield (Dark Tinted Glass with Cyan Reflection) -->
+                    <rect x="28" y="-6.5" width="8" height="13" rx="1.5" fill="#0f172a" stroke="#00e5ff" stroke-width="0.8"/>
+                    <!-- Speed Stripe (Royal Blue Band) -->
+                    <rect x="8" y="-1.5" width="28" height="3" fill="#1d4ed8"/>
+                    <!-- Engine Side Windows -->
+                    <rect x="18" y="-6" width="7" height="4" rx="1" fill="#00e5ff" opacity="0.85"/>
+                    <rect x="18" y="2" width="7" height="4" rx="1" fill="#00e5ff" opacity="0.85"/>
+                    <rect x="8" y="-6" width="7" height="4" rx="1" fill="#00e5ff" opacity="0.85"/>
+                    <rect x="8" y="2" width="7" height="4" rx="1" fill="#00e5ff" opacity="0.85"/>
+                    <!-- Twin High-Intensity Diamond Headlights -->
+                    <circle cx="43" cy="-2.5" r="2" fill="#ffffff"/>
+                    <circle cx="43" cy="2.5" r="2" fill="#ffffff"/>
+                    <circle cx="41" cy="0" r="1.5" fill="#fbbf24"/>
 
                     <!-- Coupler 1 -->
-                    <rect x="1" y="-2.5" width="5" height="5" rx="1" fill="#475569"/>
+                    <rect x="1" y="-2.5" width="5" height="5" rx="1" fill="#334155"/>
 
                     <!-- 2. Passenger Bogie 1 (Middle Coach) -->
-                    <rect x="-37" y="-7.5" width="38" height="15" rx="3" fill="#08040d" stroke="#ff0055" stroke-width="1.8" filter="url(#glowPink)"/>
-                    <rect x="-33" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
-                    <rect x="-24" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
-                    <rect x="-15" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
-                    <rect x="-6" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
+                    <rect x="-37" y="-7.5" width="38" height="15" rx="3" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.8" filter="url(#glowWhite)"/>
+                    <!-- Royal Blue Aero Band -->
+                    <rect x="-37" y="-1.5" width="38" height="3" fill="#1d4ed8"/>
+                    <!-- Passenger Windows (Cyan illuminated) -->
+                    <rect x="-33" y="-5.5" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
+                    <rect x="-33" y="2" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
+                    <rect x="-24" y="-5.5" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
+                    <rect x="-24" y="2" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
+                    <rect x="-15" y="-5.5" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
+                    <rect x="-15" y="2" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
+                    <rect x="-6" y="-5.5" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
+                    <rect x="-6" y="2" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
 
                     <!-- Coupler 2 -->
-                    <rect x="-42" y="-2.5" width="5" height="5" rx="1" fill="#475569"/>
+                    <rect x="-42" y="-2.5" width="5" height="5" rx="1" fill="#334155"/>
 
                     <!-- 3. Passenger Bogie 2 (Rear Coach) -->
-                    <rect x="-80" y="-7.5" width="38" height="15" rx="3" fill="#08040d" stroke="#ff0055" stroke-width="1.8" filter="url(#glowPink)"/>
-                    <rect x="-76" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
-                    <rect x="-67" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
-                    <rect x="-58" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
-                    <rect x="-49" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
+                    <rect x="-80" y="-7.5" width="38" height="15" rx="3" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.8" filter="url(#glowWhite)"/>
+                    <!-- Royal Blue Aero Band -->
+                    <rect x="-80" y="-1.5" width="38" height="3" fill="#1d4ed8"/>
+                    <!-- Windows -->
+                    <rect x="-76" y="-5.5" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
+                    <rect x="-76" y="2" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
+                    <rect x="-67" y="-5.5" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
+                    <rect x="-67" y="2" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
+                    <rect x="-58" y="-5.5" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
+                    <rect x="-58" y="2" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
+                    <rect x="-49" y="-5.5" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
+                    <rect x="-49" y="2" width="6" height="3.5" rx="1" fill="#00e5ff" opacity="0.9"/>
                     <!-- Rear Red Marker Lights -->
-                    <circle cx="-79" cy="-4" r="1.5" fill="#ff0055" filter="url(#glowPink)"/>
-                    <circle cx="-79" cy="4" r="1.5" fill="#ff0055" filter="url(#glowPink)"/>
+                    <circle cx="-79" cy="-4" r="1.8" fill="#ef4444" filter="url(#glowPink)"/>
+                    <circle cx="-79" cy="4" r="1.8" fill="#ef4444" filter="url(#glowPink)"/>
 
-                    <!-- Train HUD Tag -->
-                    <text x="-18" y="-14" font-family="'Orbitron', sans-serif" font-size="8" font-weight="900" fill="#ff0055" text-anchor="middle">🚆 SOUTHERN RAILWAY EXPRESS</text>
+                    <!-- Train HUD Tag (High-contrast badge) -->
+                    <rect x="-72" y="-25" width="132" height="15" rx="4" fill="rgba(2, 6, 23, 0.9)" stroke="#38bdf8" stroke-width="1.2"/>
+                    <text x="-6" y="-14.5" font-family="'Orbitron', sans-serif" font-size="7.5" font-weight="900" fill="#38bdf8" text-anchor="middle">🚆 SOUTHERN RAILWAY EXPRESS</text>
                 </g>
 
-                <!-- Vehicle 2: TKQ Station Shuttle Bus (Station -> College) -->
+                <!-- Vehicle 2: TKQ Station Shuttle Bus (Station -> College) Synchronized with Train Stop -->
                 <g>
-                    <animateMotion dur="13s" repeatCount="indefinite" rotate="auto">
+                    <animateMotion dur="16s" repeatCount="indefinite" rotate="auto"
+                        calcMode="linear"
+                        keyTimes="0; 0.3125; 0.7375; 0.8875; 0.950; 1"
+                        keyPoints="0; 0; 1; 1; 0; 0">
                         <mpath href="#tkqBusPath"/>
                     </animateMotion>
+                    <!-- Opacity cycle: visible waiting at TKQ, departs when train halts, pauses at College, resets -->
+                    <animate attributeName="opacity" values="1; 1; 1; 1; 0; 0; 1"
+                        keyTimes="0; 0.3125; 0.7375; 0.8875; 0.925; 0.950; 1"
+                        dur="16s" repeatCount="indefinite"/>
+
                     <!-- Headlight Beams -->
                     <polygon points="24,-4 62,-15 62,7" fill="url(#headlightCyan)" opacity="0.75"/>
                     <polygon points="24,4 62,-7 62,15" fill="url(#headlightCyan)" opacity="0.75"/>
@@ -1875,14 +1936,23 @@
                     <circle cx="21" cy="-5" r="2" fill="#ffffff"/>
                     <circle cx="21" cy="5" r="2" fill="#ffffff"/>
                     <!-- Tag -->
-                    <text x="0" y="-14" font-family="'Orbitron', sans-serif" font-size="8" font-weight="900" fill="#00e5ff" text-anchor="middle">🚌 TKQ SHUTTLE (3.5 KM)</text>
+                    <rect x="-42" y="-24" width="84" height="13" rx="3.5" fill="rgba(2, 12, 22, 0.88)" stroke="#00e5ff" stroke-width="1"/>
+                    <text x="0" y="-14.5" font-family="'Orbitron', sans-serif" font-size="7" font-weight="900" fill="#00e5ff" text-anchor="middle">🚌 TKQ SHUTTLE (3.5 KM)</text>
                 </g>
 
-                <!-- Vehicle 3: Tech Fest Car / Ride (Station -> College with offset) -->
+                <!-- Vehicle 3: Tech Fest Car / Ride (Station -> College with offset) Synchronized with Train Stop -->
                 <g>
-                    <animateMotion dur="8.5s" begin="3.5s" repeatCount="indefinite" rotate="auto">
+                    <animateMotion dur="16s" repeatCount="indefinite" rotate="auto"
+                        calcMode="linear"
+                        keyTimes="0; 0.3875; 0.7625; 0.8875; 0.950; 1"
+                        keyPoints="0; 0; 1; 1; 0; 0">
                         <mpath href="#tkqBusPath"/>
                     </animateMotion>
+                    <!-- Opacity cycle -->
+                    <animate attributeName="opacity" values="1; 1; 1; 1; 0; 0; 1"
+                        keyTimes="0; 0.3875; 0.7625; 0.8875; 0.925; 0.950; 1"
+                        dur="16s" repeatCount="indefinite"/>
+
                     <!-- Headlight Beams -->
                     <polygon points="18,-3 48,-11 48,5" fill="url(#headlightYellow)" opacity="0.75"/>
                     <polygon points="18,3 48,-5 48,11" fill="url(#headlightYellow)" opacity="0.75"/>
@@ -1893,7 +1963,8 @@
                     <circle cx="15" cy="-4" r="1.8" fill="#ffffff"/>
                     <circle cx="15" cy="4" r="1.8" fill="#ffffff"/>
                     <!-- Tag -->
-                    <text x="0" y="-11" font-family="'Orbitron', sans-serif" font-size="7" font-weight="900" fill="#ffaa00" text-anchor="middle">🚗 RIDE // AUTO</text>
+                    <rect x="-35" y="-21" width="70" height="12" rx="3" fill="rgba(26, 16, 2, 0.88)" stroke="#ffaa00" stroke-width="0.9"/>
+                    <text x="0" y="-12.5" font-family="'Orbitron', sans-serif" font-size="6.5" font-weight="900" fill="#ffaa00" text-anchor="middle">🚗 RIDE // AUTO</text>
                 </g>
 
                 <!-- Vehicle 4: Kalikkadavu Highway Intercity Bus (Kalikkadavu NH 66 -> College) -->
@@ -1967,8 +2038,12 @@
                     <span>🛰️ TRANSIT RADAR HUD</span>
                 </div>
                 <div class="legend-row">
-                    <div class="legend-color" style="background:#ff0055;"></div>
-                    <span>🚆 Southern Railway &amp; Train</span>
+                    <div class="legend-color" style="background:#ff2a6d; border: 1.5px dashed #ffffff;"></div>
+                    <span>🛤️ Railway Track (TKQ Line)</span>
+                </div>
+                <div class="legend-row">
+                    <div class="legend-color" style="background:#ffffff; border: 2px solid #2563eb;"></div>
+                    <span>🚆 Express Train (White/Blue Livery)</span>
                 </div>
                 <div class="legend-row">
                     <div class="legend-color" style="background:var(--poster-cyan);"></div>
