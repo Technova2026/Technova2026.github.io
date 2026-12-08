@@ -130,27 +130,8 @@
             text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
         }
 
-        .glitch-title, #launch-notice, #event-date-badge {
+        .glitch-title, #launch-notice {
             visibility: hidden; 
-        }
-
-        .event-date-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(0.85rem, 2.5vw, 1.15rem);
-            font-weight: 700;
-            letter-spacing: 3px;
-            color: #00ff88;
-            background: rgba(0, 255, 136, 0.08);
-            border: 1px solid rgba(0, 255, 136, 0.45);
-            box-shadow: 0 0 16px rgba(0, 255, 136, 0.25), inset 0 0 10px rgba(0, 255, 136, 0.1);
-            border-radius: 50px;
-            padding: 8px 24px;
-            margin: 14px auto 16px auto;
-            text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
         }
 
         .glitch-title {
@@ -161,7 +142,7 @@
             letter-spacing: clamp(3px, 1.5vw, 10px);
             color: var(--poster-blue);
             text-shadow: 0 0 25px rgba(0, 229, 255, 0.8), 0 0 50px rgba(0, 255, 136, 0.3);
-            margin-bottom: 10px;
+            margin-bottom: 14px;
         }
 
         .subtitle {
@@ -190,11 +171,21 @@
 
         #launch-notice {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(0.75rem, 3vw, 1.1rem);
-            color: #fff;
-            letter-spacing: 2px;
-            margin-bottom: 15px; 
-            text-shadow: 0 0 10px var(--poster-teal);
+            font-size: clamp(0.85rem, 2.5vw, 1.15rem);
+            font-weight: 700;
+            color: #00ff88;
+            letter-spacing: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(0, 255, 136, 0.08);
+            border: 1px solid rgba(0, 255, 136, 0.4);
+            box-shadow: 0 0 16px rgba(0, 255, 136, 0.25), inset 0 0 10px rgba(0, 255, 136, 0.1);
+            border-radius: 50px;
+            padding: 8px 24px;
+            margin: 14px auto 20px auto;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
         }
 
         .countdown-box {
@@ -1384,11 +1375,7 @@
             
             <h1 id="main-heading" class="glitch-title">Technova 3.0</h1>
             
-            <div id="event-date-badge" class="event-date-badge">
-                <i class="far fa-calendar-alt"></i> 28 & 29 JANUARY 2027
-            </div>
-
-            <div id="launch-notice">COUNTDOWN TO TECHNOVA 3.0</div>
+            <div id="launch-notice"><i class="far fa-calendar-alt"></i> 28 & 29 JANUARY 2027</div>
             
             <div class="countdown-box animate__animated animate__zoomIn">
                 <div class="count-item"><span class="count-number" id="days">00</span><span class="count-label">Days</span></div>
@@ -2289,11 +2276,6 @@
                 headingElement.classList.add("animate__animated", "animate__backInDown");
                 
                 setTimeout(() => {
-                    const dateBadge = document.getElementById("event-date-badge");
-                    if (dateBadge) {
-                        dateBadge.style.visibility = "visible";
-                        dateBadge.classList.add("animate__animated", "animate__fadeInUp");
-                    }
                     launchNotice.style.visibility = "visible";
                     launchNotice.classList.add("animate__animated", "animate__fadeInUp");
                 }, 400);
