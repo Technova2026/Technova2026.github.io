@@ -1,6 +1,6 @@
 /**
- * SYNAPSE 2026 — Official High-Quality Vector Certificate Generator Engine
- * Govt. Residential Women's Polytechnic College, Payyanur
+ * TECHNOVA 3.0 — Official High-Quality Vector Certificate Generator Engine
+ * EKNM Govt Polytechnic College Thrikkarippur
  * Client-Side instant PDF generation using jsPDF (0 email quota dependency)
  */
 
@@ -62,12 +62,12 @@
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(15);
             doc.setTextColor(royalNavy[0], royalNavy[1], royalNavy[2]);
-            doc.text("GOVERNMENT RESIDENTIAL WOMEN'S POLYTECHNIC COLLEGE", pageWidth / 2, 58, { align: 'center' });
+            doc.text("E.K.N.M. GOVT. POLYTECHNIC COLLEGE", pageWidth / 2, 58, { align: 'center' });
 
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(9);
             doc.setTextColor(softMuted[0], softMuted[1], softMuted[2]);
-            doc.text("PAYYANUR, KANNUR DISTRICT, KERALA — 670307", pageWidth / 2, 71, { align: 'center' });
+            doc.text("TRIKARIPUR, KASARAGOD DISTRICT, KERALA — 671310", pageWidth / 2, 71, { align: 'center' });
 
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(8);
@@ -86,7 +86,7 @@
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(26);
             doc.setTextColor(royalNavy[0], royalNavy[1], royalNavy[2]);
-            doc.text("S Y N A P S E   2 0 2 6", pageWidth / 2, 122, { align: 'center' });
+            doc.text("T E C H N O V A   3 . 0", pageWidth / 2, 122, { align: 'center' });
 
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(9);
@@ -186,8 +186,8 @@
             doc.setFontSize(10.5);
             doc.setTextColor(softMuted[0], softMuted[1], softMuted[2]);
             const dateLineY = isWinner ? 398 : 368;
-            doc.text("held as part of SYNAPSE 2026 on 25th & 26th November 2026", pageWidth / 2, dateLineY, { align: 'center' });
-            doc.text("at Govt. Residential Women's Polytechnic College, Payyanur, Kannur, Kerala.", pageWidth / 2, dateLineY + 15, { align: 'center' });
+            doc.text("held as part of TECHNOVA 3.0 on 28th & 29th January 2027", pageWidth / 2, dateLineY, { align: 'center' });
+            doc.text("at EKNM Govt Polytechnic College Thrikkarippur, Kasaragod, Kerala.", pageWidth / 2, dateLineY + 15, { align: 'center' });
 
             // 15. Center Gold Rosette / Medallion Seal
             const sealX = pageWidth / 2;
@@ -201,15 +201,15 @@
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(5.5);
             doc.setTextColor(primaryGold[0], primaryGold[1], primaryGold[2]);
-            doc.text("GOVT. RESIDENTIAL WOMEN'S", sealX, sealY - 10, { align: 'center' });
+            doc.text("E.K.N.M. GOVT.", sealX, sealY - 10, { align: 'center' });
             doc.setFontSize(5);
             doc.text("POLYTECHNIC COLLEGE", sealX, sealY - 4, { align: 'center' });
-            doc.setFontSize(7.5);
+            doc.setFontSize(7);
             doc.setTextColor(royalNavy[0], royalNavy[1], royalNavy[2]);
-            doc.text("★ PAYYANUR ★", sealX, sealY + 4, { align: 'center' });
+            doc.text("★ THRIKKARIPPUR ★", sealX, sealY + 4, { align: 'center' });
             doc.setFontSize(5);
             doc.setTextColor(primaryGold[0], primaryGold[1], primaryGold[2]);
-            doc.text("SYNAPSE 2026", sealX, sealY + 11, { align: 'center' });
+            doc.text("TECHNOVA 3.0", sealX, sealY + 11, { align: 'center' });
 
             // 16. Signatures (Left: Staff Coordinator, Right: Principal)
             const sigLineY = 496;
@@ -225,7 +225,7 @@
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(8);
             doc.setTextColor(softMuted[0], softMuted[1], softMuted[2]);
-            doc.text("SYNAPSE 2026", 150, sigLineY + 25, { align: 'center' });
+            doc.text("TECHNOVA 3.0", 150, sigLineY + 25, { align: 'center' });
 
             // Principal Signature Line
             doc.setDrawColor(royalNavy[0], royalNavy[1], royalNavy[2]);
@@ -238,12 +238,12 @@
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(8);
             doc.setTextColor(softMuted[0], softMuted[1], softMuted[2]);
-            doc.text("GRWPC Payyanur", pageWidth - 150, sigLineY + 25, { align: 'center' });
+            doc.text("EKNM GPTC Thrikkarippur", pageWidth - 150, sigLineY + 25, { align: 'center' });
 
             // 17. Security & Digital Verification Footer
             const cleanMobile = String(data.mobile || "0000").replace(/\D/g, '').slice(-4) || "0000";
             const hashSalt = Math.abs((data.name || "").split("").reduce((acc, c) => ((acc << 5) - acc) + c.charCodeAt(0), 0) % 9000) + 1000;
-            const certId = data.certId || `SYN26-${isWinner ? 'WIN' : 'PRT'}-${cleanMobile}-${hashSalt}`;
+            const certId = data.certId || `TECH3-${isWinner ? 'WIN' : 'PRT'}-${cleanMobile}-${hashSalt}`;
 
             doc.setFont('courier', 'bold');
             doc.setFontSize(7.5);
@@ -252,7 +252,8 @@
 
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(7.5);
-            doc.text("Verify Credential: https://synapse2026.github.io/events.html", pageWidth - 45, pageHeight - 38, { align: 'right' });
+            const liveOrigin = (typeof window !== 'undefined' && window.location && window.location.origin) ? window.location.origin : "https://technova2026.github.io";
+            doc.text(`Verify Credential: ${liveOrigin}/events.html`, pageWidth - 45, pageHeight - 38, { align: 'right' });
         },
 
         getJsPDFClass: function () {
@@ -293,7 +294,7 @@
             const safeName = (certData.name || 'Participant').replace(/[^a-zA-Z0-9]/g, '_');
             const safeEvent = (certData.eventName || 'Event').replace(/[^a-zA-Z0-9]/g, '_');
             const typeStr = certData.type === 'MERIT' ? 'Merit' : 'Participation';
-            const filename = `SYNAPSE_2026_${typeStr}_${safeName}_${safeEvent}.pdf`;
+            const filename = `TECHNOVA_3.0_${typeStr}_${safeName}_${safeEvent}.pdf`;
             doc.save(filename);
             return filename;
         },
@@ -302,7 +303,7 @@
          * Batch download a multi-page PDF containing all provided certificates
          */
         downloadMultiPagePDF: function (certList, batchFilename) {
-            if (!batchFilename) batchFilename = 'SYNAPSE_2026_All_Certificates.pdf';
+            if (!batchFilename) batchFilename = 'TECHNOVA_3.0_All_Certificates.pdf';
             if (!certList || certList.length === 0) {
                 alert("No certificates to download!");
                 return;
@@ -419,6 +420,7 @@
         module.exports = SynapseCertificates;
     } else {
         global.SynapseCertificates = SynapseCertificates;
+        global.TechnovaCertificates = SynapseCertificates;
     }
 
 })(typeof window !== 'undefined' ? window : this);

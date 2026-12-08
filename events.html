@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Live Event Status | SYNAPSE 2026</title>
+    <title>Live Event Status | TECHNOVA 3.0</title>
     
     <!-- Meta tags for mobile web app -->
     <meta name="theme-color" content="#0a0a12">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="description" content="Live real-time status, venue locations, and schedule tracker for SYNAPSE 2026 tech fest events.">
+    <meta name="description" content="Live real-time status, venue locations, and schedule tracker for TECHNOVA 3.0 tech fest events.">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1452,7 +1452,7 @@
     <header class="app-header">
         <div class="header-top-row">
             <a href="index.html" class="brand-badge">
-                <span class="brand-logo-text">SYNAPSE<span>26</span></span>
+                <span class="brand-logo-text">TECHNOVA<span>3.0</span></span>
             </a>
             
             <div class="header-actions">
@@ -1537,7 +1537,7 @@
                 <div>
                     <div class="cert-modal-tag">OFFICIAL CREDENTIAL PORTAL</div>
                     <h3 class="cert-modal-title">DOWNLOAD CERTIFICATE</h3>
-                    <div class="cert-modal-college">Govt. Residential Women's Polytechnic College Payyanur</div>
+                    <div class="cert-modal-college">EKNM Govt Polytechnic College Thrikkarippur</div>
                 </div>
                 <button class="cert-modal-close" onclick="closeCertModal()">✕</button>
             </div>
@@ -1551,12 +1551,12 @@
                         <input type="tel" id="certMobileInput" maxlength="10" placeholder="e.g. 9876543210" oninput="this.value = this.value.replace(/[^0-9]/g, '')" onkeyup="if(event.key==='Enter') lookupStudentCertificates()">
                         <button class="cert-search-btn" id="btnLookupCert" onclick="lookupStudentCertificates()">FIND</button>
                     </div>
-                    <div class="cert-input-hint">Enter your mobile number registered during SYNAPSE 2026.</div>
+                    <div class="cert-input-hint">Enter your mobile number registered during TECHNOVA 3.0.</div>
 
                     <!-- Spinner -->
                     <div id="certLoadingSpinner" style="display: none;" class="cert-spinner-wrap">
                         <div class="cert-spinner"></div>
-                        <span>Checking SYNAPSE Database...</span>
+                        <span>Checking TECHNOVA Database...</span>
                     </div>
 
                     <!-- Results container -->
@@ -1859,7 +1859,7 @@
                     pillText: "🟢 ENTRY OPEN",
                     heroClass: "entry",
                     heroTitle: "DESK CHECK-IN ACTIVE",
-                    heroDesc: "Report to venue immediately! Present your Synapse QR ticket at the coordinator desk.",
+                    heroDesc: "Report to venue immediately! Present your Technova QR ticket at the coordinator desk.",
                     attendees: status.attendees || [],
                     entry: true,
                     started: false,
@@ -2209,7 +2209,7 @@
 
                 <!-- ACTIONS -->
                 <div class="sheet-btn-row">
-                    <a href="https://api.whatsapp.com/send?text=${encodeURIComponent('SYNAPSE 2026 Live Status: ' + evt.name + ' happening at ' + evt.venue + ' (' + evt.time + '). Check live status: ' + window.location.origin + '/events.html')}" target="_blank" class="action-btn-secondary">
+                    <a href="https://api.whatsapp.com/send?text=${encodeURIComponent('TECHNOVA 3.0 Live Status: ' + evt.name + ' happening at ' + evt.venue + ' (' + evt.time + '). Check live status: ' + window.location.origin + '/events.html')}" target="_blank" class="action-btn-secondary">
                         <span>📤</span>
                         <span>SHARE</span>
                     </a>
@@ -2401,7 +2401,7 @@
                                 No student record was found for mobile <strong>+91 ${rawVal}</strong>.<br>
                                 Please verify the 10-digit number or register below:
                             </p>
-                            <a href="registration.html" class="cert-help-btn">REGISTER FOR SYNAPSE 2026</a>
+                            <a href="registration.html" class="cert-help-btn">REGISTER FOR TECHNOVA 3.0</a>
                         </div>
                     `;
                     resultsArea.style.display = 'block';
@@ -2444,7 +2444,7 @@
                                 ATTENDANCE / WINNER VERIFICATION IN PROGRESS
                             </div>
                             <p style="font-size: 0.8rem; color: #bbb; line-height: 1.4; margin-bottom: 8px;">
-                                You are registered for: <strong>${p.events || 'SYNAPSE Events'}</strong>.<br>
+                                You are registered for: <strong>${p.events || 'TECHNOVA Events'}</strong>.<br>
                                 Your attendance record is being synchronized by the coordinators. Your certificate will be downloadable here immediately upon event completion!
                             </p>
                         </div>
@@ -2501,7 +2501,7 @@
 
                 // WhatsApp Share Action
                 if (totalCerts > 0) {
-                    const shareMsg = encodeURIComponent(`🎓 I just received my official SYNAPSE 2026 Certificate from Govt. Residential Women's Polytechnic College, Payyanur! Download yours here: ` + window.location.origin + `/events.html`);
+                    const shareMsg = encodeURIComponent(`🎓 I just received my official TECHNOVA 3.0 Certificate from EKNM Govt Polytechnic College Thrikkarippur! Download yours here: ` + window.location.origin + `/events.html`);
                     html += `
                         <div style="margin-top: 14px; text-align: center;">
                             <a href="https://api.whatsapp.com/send?text=${shareMsg}" target="_blank" style="display:inline-flex; align-items:center; gap:6px; color:#25D366; text-decoration:none; font-family:'Orbitron'; font-size:0.72rem; font-weight:700;">
