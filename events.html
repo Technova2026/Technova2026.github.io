@@ -2209,7 +2209,7 @@
 
                 <!-- ACTIONS -->
                 <div class="sheet-btn-row">
-                    <a href="https://api.whatsapp.com/send?text=${encodeURIComponent('SYNAPSE 2026 Live Status: ' + evt.name + ' happening at ' + evt.venue + ' (' + evt.time + '). Check live status: https://synapse2026.github.io/events.html')}" target="_blank" class="action-btn-secondary">
+                    <a href="https://api.whatsapp.com/send?text=${encodeURIComponent('SYNAPSE 2026 Live Status: ' + evt.name + ' happening at ' + evt.venue + ' (' + evt.time + '). Check live status: ' + window.location.origin + '/events.html')}" target="_blank" class="action-btn-secondary">
                         <span>📤</span>
                         <span>SHARE</span>
                     </a>
@@ -2501,7 +2501,7 @@
 
                 // WhatsApp Share Action
                 if (totalCerts > 0) {
-                    const shareMsg = encodeURIComponent(`🎓 I just received my official SYNAPSE 2026 Certificate from Govt. Residential Women's Polytechnic College, Payyanur! Download yours here: https://synapse2026.github.io/events.html`);
+                    const shareMsg = encodeURIComponent(`🎓 I just received my official SYNAPSE 2026 Certificate from Govt. Residential Women's Polytechnic College, Payyanur! Download yours here: ` + window.location.origin + `/events.html`);
                     html += `
                         <div style="margin-top: 14px; text-align: center;">
                             <a href="https://api.whatsapp.com/send?text=${shareMsg}" target="_blank" style="display:inline-flex; align-items:center; gap:6px; color:#25D366; text-decoration:none; font-family:'Orbitron'; font-size:0.72rem; font-weight:700;">
