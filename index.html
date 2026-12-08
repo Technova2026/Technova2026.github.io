@@ -1697,7 +1697,7 @@
             <!-- Floating Quick Action Buttons Over Map -->
             <div class="map-floating-controls">
                 <button class="hud-btn" onclick="zoomTo('college')">📍 CAMPUS NODE</button>
-                <button class="hud-btn" onclick="zoomTo('railway')">🚆 TKQ STATION</button>
+                <button class="hud-btn" onclick="zoomTo('railway')">🚆 TRIKARIPUR RAILWAY STATION</button>
                 <button class="hud-btn" onclick="zoomTo('kalikadavu')">🚏 KALIKKADAVU (NH 66)</button>
                 <button class="hud-btn" onclick="zoomTo('overview')">🌐 ALL ROUTES</button>
                 <button class="hud-btn" id="btnToggleMapType" onclick="toggleMapTheme()">🗺️ REAL GOOGLE MAP</button>
@@ -1816,21 +1816,47 @@
 
                 <!-- 5. ANIMATED VEHICLES MOVING PRECISELY ALONG ACTUAL MAP PATHS -->
 
-                <!-- Vehicle 1: Cyber Express Train (South -> North along railTrackPath) -->
+                <!-- Vehicle 1: Cyber Express Train with Engine + 2 Passenger Bogies (South -> North along railTrackPath) -->
                 <g>
                     <animateMotion dur="14s" repeatCount="indefinite" rotate="auto">
                         <mpath href="#railTrackPath"/>
                     </animateMotion>
                     <!-- Forward Headlight Beam -->
-                    <polygon points="28,0 72,-16 72,16" fill="url(#headlightPink)" opacity="0.75"/>
-                    <!-- Train Locomotive -->
-                    <rect x="-28" y="-9" width="56" height="18" rx="4" fill="#08040d" stroke="#ff0055" stroke-width="2.2" filter="url(#glowPink)"/>
-                    <rect x="12" y="-7" width="12" height="14" rx="2" fill="#ff0055" opacity="0.9"/>
-                    <rect x="-5" y="-6" width="13" height="12" rx="2" fill="#00e5ff" opacity="0.7"/>
-                    <rect x="-23" y="-6" width="13" height="12" rx="2" fill="#00e5ff" opacity="0.7"/>
-                    <circle cx="26" cy="0" r="3" fill="#ffffff" filter="url(#glowPink)"/>
-                    <!-- Tag -->
-                    <text x="0" y="-14" font-family="'Orbitron', sans-serif" font-size="8.5" font-weight="900" fill="#ff0055" text-anchor="middle">🚆 TKQ EXPRESS</text>
+                    <polygon points="44,0 85,-16 85,16" fill="url(#headlightPink)" opacity="0.75"/>
+
+                    <!-- 1. Engine / Locomotive (Front) -->
+                    <rect x="6" y="-8" width="38" height="16" rx="3" fill="#08040d" stroke="#ff0055" stroke-width="2.2" filter="url(#glowPink)"/>
+                    <path d="M 44,0 L 38,-8 L 38,8 Z" fill="#ff0055"/>
+                    <rect x="29" y="-6" width="7" height="12" rx="1.5" fill="#ff0055" opacity="0.95"/>
+                    <rect x="18" y="-5" width="8" height="10" rx="1" fill="#00e5ff" opacity="0.75"/>
+                    <rect x="8" y="-5" width="8" height="10" rx="1" fill="#00e5ff" opacity="0.75"/>
+                    <circle cx="43" cy="0" r="2.5" fill="#ffffff" filter="url(#glowPink)"/>
+
+                    <!-- Coupler 1 -->
+                    <rect x="1" y="-2.5" width="5" height="5" rx="1" fill="#475569"/>
+
+                    <!-- 2. Passenger Bogie 1 (Middle Coach) -->
+                    <rect x="-37" y="-7.5" width="38" height="15" rx="3" fill="#08040d" stroke="#ff0055" stroke-width="1.8" filter="url(#glowPink)"/>
+                    <rect x="-33" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
+                    <rect x="-24" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
+                    <rect x="-15" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
+                    <rect x="-6" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
+
+                    <!-- Coupler 2 -->
+                    <rect x="-42" y="-2.5" width="5" height="5" rx="1" fill="#475569"/>
+
+                    <!-- 3. Passenger Bogie 2 (Rear Coach) -->
+                    <rect x="-80" y="-7.5" width="38" height="15" rx="3" fill="#08040d" stroke="#ff0055" stroke-width="1.8" filter="url(#glowPink)"/>
+                    <rect x="-76" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
+                    <rect x="-67" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
+                    <rect x="-58" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
+                    <rect x="-49" y="-5" width="6" height="10" rx="1.5" fill="#00e5ff" opacity="0.85"/>
+                    <!-- Rear Red Marker Lights -->
+                    <circle cx="-79" cy="-4" r="1.5" fill="#ff0055" filter="url(#glowPink)"/>
+                    <circle cx="-79" cy="4" r="1.5" fill="#ff0055" filter="url(#glowPink)"/>
+
+                    <!-- Train HUD Tag -->
+                    <text x="-18" y="-14" font-family="'Orbitron', sans-serif" font-size="8" font-weight="900" fill="#ff0055" text-anchor="middle">🚆 SOUTHERN RAILWAY EXPRESS</text>
                 </g>
 
                 <!-- Vehicle 2: TKQ Station Shuttle Bus (Station -> College) -->
@@ -1897,8 +1923,8 @@
                 <g transform="translate(887.8, 798.7)">
                     <circle cx="0" cy="0" r="12" fill="#08040d" stroke="#ff0055" stroke-width="3" filter="url(#glowPink)"/>
                     <circle cx="0" cy="0" r="5" fill="#ffffff"/>
-                    <rect x="-105" y="-42" width="210" height="26" rx="6" fill="rgba(8, 4, 13, 0.94)" stroke="#ff0055" stroke-width="1.8" filter="url(#glowPink)"/>
-                    <text x="0" y="-25" font-family="'Orbitron', sans-serif" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">🚆 TRIKARIPUR STATION (TKQ)</text>
+                    <rect x="-135" y="-42" width="270" height="26" rx="6" fill="rgba(8, 4, 13, 0.94)" stroke="#ff0055" stroke-width="1.8" filter="url(#glowPink)"/>
+                    <text x="0" y="-25" font-family="'Orbitron', sans-serif" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">🚆 TRIKARIPUR RAILWAY STATION (TKQ)</text>
                 </g>
 
                 <!-- Node 2: Kalikkadavu Bus Stop (NH 66) at (606.7, 204.8) -->
