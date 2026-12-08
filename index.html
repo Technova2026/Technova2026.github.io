@@ -2209,8 +2209,9 @@
 
         // Interactive SVG Map Pan & Zoom Controller
         const svg = document.getElementById('cyberMapSvg');
+        // On mobile portrait, starting 2 steps zoomed out (w: 1415, h: 885) covers the entire campus transit corridor
         let viewBox = window.innerWidth <= 768 
-            ? { x: 902.3 - 400, y: 494.4 - 250, w: 800, h: 500 } 
+            ? { x: 195, y: 52, w: 1415, h: 885 } 
             : { x: 0, y: 0, w: 1600, h: 1000 };
         svg.setAttribute('viewBox', viewBox.x + ' ' + viewBox.y + ' ' + viewBox.w + ' ' + viewBox.h);
 
@@ -2243,7 +2244,14 @@
         };
 
         function zoomTo(key) {
-            const target = viewPresets[key] || viewPresets['overview'];
+            let target;
+            if (key === 'overview') {
+                target = window.innerWidth <= 768 
+                    ? { x: 195, y: 52, w: 1415, h: 885 } 
+                    : { x: 0, y: 0, w: 1600, h: 1000 };
+            } else {
+                target = viewPresets[key] || viewPresets['overview'];
+            }
             animateViewBox(target);
         }
 
