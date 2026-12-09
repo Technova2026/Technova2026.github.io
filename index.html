@@ -196,7 +196,7 @@
             background: linear-gradient(145deg, rgba(14, 19, 28, 0.94) 0%, rgba(7, 10, 15, 0.96) 100%);
             border: 2px solid rgba(0, 229, 255, 0.4);
             border-radius: 18px;
-            padding: clamp(12px, 2.8vw, 20px) clamp(14px, 3.2vw, 28px);
+            padding: clamp(14px, 2.5vw, 22px) clamp(16px, 3.2vw, 28px);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             display: inline-flex;
@@ -207,55 +207,6 @@
             box-shadow: 0 15px 45px rgba(0, 0, 0, 0.8), 
                         0 0 25px rgba(0, 229, 255, 0.15), 
                         inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        .airport-board-header {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: clamp(10px, 2vw, 16px);
-            padding-bottom: 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            font-family: 'Share Tech Mono', monospace;
-            font-size: clamp(0.65rem, 1.8vw, 0.8rem);
-            letter-spacing: 2px;
-            color: #8da2b5;
-            text-transform: uppercase;
-        }
-
-        .airport-led-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--poster-cyan);
-            font-weight: 700;
-        }
-
-        .airport-led-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background-color: var(--poster-mint);
-            box-shadow: 0 0 8px var(--poster-mint);
-            animation: pulseLed 1.2s infinite alternate;
-        }
-
-        @keyframes pulseLed {
-            0% { opacity: 0.35; }
-            100% { opacity: 1; transform: scale(1.15); }
-        }
-
-        .airport-status {
-            color: #ffb703;
-            background: rgba(255, 183, 3, 0.12);
-            border: 1px solid rgba(255, 183, 3, 0.4);
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: clamp(0.6rem, 1.6vw, 0.72rem);
-            font-weight: 700;
-            letter-spacing: 1px;
         }
 
         .airport-flaps-row {
@@ -1704,15 +1655,6 @@
             <div id="launch-notice"><i class="far fa-calendar-alt"></i> 28 & 29 JANUARY 2027</div>
             
             <div class="airport-board animate__animated animate__zoomIn">
-                <!-- Airport Departure Board Header Strip -->
-                <div class="airport-board-header">
-                    <div class="airport-led-badge">
-                        <span class="airport-led-dot"></span>
-                        <span>TECHNOVA 3.0 FLIGHT TERMINAL</span>
-                    </div>
-                    <div class="airport-status">SCHEDULED &bull; ON TIME</div>
-                </div>
-
                 <div class="airport-flaps-row">
                     <!-- DAYS -->
                     <div class="airport-unit">
