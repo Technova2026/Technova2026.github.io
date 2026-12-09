@@ -6,7 +6,8 @@
     <title>TECHNOVA 3.0 | Registration</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -38,63 +39,453 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        /* --- TOP NAVIGATION BAR --- */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 14px 20px;
+            background: rgba(4, 7, 12, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .nav-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+            color: white;
+            text-decoration: none;
+            text-shadow: 0 0 12px var(--poster-blue);
+        }
+
+        .nav-register-btn {
+            background: linear-gradient(135deg, var(--poster-mint), var(--poster-cyan));
+            border: none;
+            padding: 7px 15px;
+            color: #04070c;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: clamp(0.72rem, 2.8vw, 0.85rem);
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 0 16px rgba(0, 255, 136, 0.4);
+            white-space: nowrap;
+        }
+
+        .nav-register-btn:hover {
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.7);
+            color: #04070c;
+            transform: translateY(-1px);
+        }
+
         #particles-js {
             position: fixed; width: 100%; height: 100%;
             top: 0; left: 0; z-index: 1; pointer-events: none !important;
         }
 
+        .main-content { 
+            position: relative; 
+            z-index: 10; 
+            padding: 20px 15px; 
+            padding-top: 85px;
+        }
+
+        /* --- TECHNOVA HERO DETAILS --- */
+        .college-presents {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(0.72rem, 2.8vw, 1.15rem);
+            color: #e0e0e0;
+            text-transform: uppercase;
+            letter-spacing: clamp(1px, 0.5vw, 3px);
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+            line-height: 1.5;
+        }
+
+        .presents-text {
+            color: var(--poster-pink);
+            font-size: clamp(0.62rem, 2.2vw, 0.95rem);
+            letter-spacing: 6px;
+            font-weight: 400;
+            display: inline-block;
+            margin-top: 5px;
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+        }
+
+        .glitch-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.2rem, 7.5vw, 4.8rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: clamp(3px, 1.5vw, 8px);
+            color: var(--poster-blue);
+            text-shadow: 0 0 28px rgba(0, 229, 255, 0.85), 0 0 55px rgba(0, 255, 136, 0.4);
+            margin-top: clamp(6px, 1.5vw, 12px);
+            margin-bottom: clamp(16px, 3.2vw, 26px);
+        }
+
+        .subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(0.85rem, 3.2vw, 1.35rem);
+            color: var(--poster-pink);
+            letter-spacing: clamp(1px, 0.8vw, 4px);
+            text-transform: uppercase;
+            min-height: 1.5em;
+            margin-bottom: clamp(16px, 2.8vw, 24px);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            background-color: var(--poster-pink);
+            margin-left: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        #launch-notice {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(0.82rem, 2.2vw, 1.1rem);
+            font-weight: 700;
+            color: #00ff88;
+            letter-spacing: 3px;
+            display: flex;
+            width: -moz-fit-content;
+            width: fit-content;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(0, 255, 136, 0.08);
+            border: 1px solid rgba(0, 255, 136, 0.4);
+            box-shadow: 0 0 16px rgba(0, 255, 136, 0.25), inset 0 0 10px rgba(0, 255, 136, 0.1);
+            border-radius: 50px;
+            padding: 8px 24px;
+            margin: 0 auto clamp(16px, 3vw, 24px) auto;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+        }
+
+        /* --- AIRPORT SPLIT-FLAP COUNTDOWN BOARD --- */
+        .airport-board {
+            background: linear-gradient(145deg, rgba(14, 19, 28, 0.94) 0%, rgba(7, 10, 15, 0.96) 100%);
+            border: 2px solid rgba(0, 229, 255, 0.4);
+            border-radius: 18px;
+            padding: clamp(12px, 2.2vw, 20px) clamp(14px, 2.8vw, 26px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: -moz-fit-content;
+            width: fit-content;
+            margin: clamp(12px, 2.2vw, 20px) auto clamp(24px, 4vw, 36px) auto;
+            max-width: 100%;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.8), 
+                        0 0 25px rgba(0, 229, 255, 0.15), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .airport-flaps-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(5px, 1.5vw, 14px);
+        }
+
+        .airport-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .split-card {
+            position: relative;
+            width: clamp(54px, 13.5vw, 92px);
+            height: clamp(86px, 21.5vw, 145px);
+            perspective: 700px;
+            border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 
+                        0 0 15px rgba(0, 229, 255, 0.15);
+        }
+
+        .flap {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            overflow: hidden;
+            box-sizing: border-box;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .flap-content {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 200%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', 'Share Tech Mono', sans-serif;
+            font-size: clamp(3.4rem, 10vw, 6.4rem);
+            font-weight: 700;
+            line-height: 1;
+            color: #00ff88;
+            text-shadow: 0 0 12px rgba(0, 255, 136, 0.9), 
+                         0 0 25px rgba(0, 255, 136, 0.5), 
+                         0 0 45px rgba(0, 229, 255, 0.35);
+            letter-spacing: clamp(1px, 0.4vw, 2px);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .flap.top-base {
+            top: 0;
+            background: linear-gradient(180deg, #222b3b 0%, #171e29 70%, #11161f 100%);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            border-bottom: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+        }
+        .flap.top-base .flap-content { top: 0; }
+
+        .flap.bottom-base {
+            top: 50%;
+            background: linear-gradient(180deg, #0c1017 0%, #121822 40%, #1a222f 100%);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            border-top: none;
+            box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+        }
+        .flap.bottom-base .flap-content { top: -100%; }
+
+        .split-leaf {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            transform-origin: bottom center;
+            transform-style: preserve-3d;
+            z-index: 10;
+            display: none;
+        }
+
+        .split-leaf.flipping {
+            display: block;
+            animation: flipDownward 0.52s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .leaf-face {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            box-sizing: border-box;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .leaf-face.front {
+            background: linear-gradient(180deg, #222b3b 0%, #171e29 70%, #11161f 100%);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            border-bottom: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+        .leaf-face.front .flap-content { top: 0; }
+
+        .leaf-face.front::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .split-leaf.flipping .leaf-face.front::after {
+            animation: frontShade 0.52s ease-in forwards;
+        }
+
+        @keyframes frontShade {
+            0% { opacity: 0; }
+            50% { opacity: 0.9; }
+            100% { opacity: 1; }
+        }
+
+        .leaf-face.back {
+            background: linear-gradient(180deg, #0c1017 0%, #121822 40%, #1a222f 100%);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            border-top: none;
+            transform: rotateX(180deg);
+            box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.5);
+        }
+        .leaf-face.back .flap-content { top: -100%; }
+
+        @keyframes flipDownward {
+            0% {
+                transform: rotateX(0deg);
+            }
+            45% {
+                transform: rotateX(-90deg);
+                filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.95));
+            }
+            76% {
+                transform: rotateX(-186deg);
+            }
+            88% {
+                transform: rotateX(-177deg);
+            }
+            100% {
+                transform: rotateX(-180deg);
+            }
+        }
+
+        .split-slit {
+            position: absolute;
+            top: calc(50% - 0.75px);
+            left: 0;
+            width: 100%;
+            height: 1.5px;
+            background: rgba(4, 7, 12, 0.85);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1), 0 -1px 1px rgba(0, 0, 0, 0.8);
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .hinge-pin {
+            position: absolute;
+            top: calc(50% - 8px);
+            width: 6px;
+            height: 16px;
+            background: linear-gradient(180deg, #8192a6 0%, #3a4758 50%, #1e2632 100%);
+            border: 1px solid #101620;
+            border-radius: 3px;
+            z-index: 25;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.9), 0 0 3px rgba(0, 229, 255, 0.4);
+        }
+        .hinge-pin::after {
+            content: '';
+            position: absolute;
+            top: calc(50% - 2px);
+            left: 1px;
+            width: 2px;
+            height: 4px;
+            background: #00ff88;
+            border-radius: 1px;
+            box-shadow: 0 0 4px #00ff88;
+        }
+        .hinge-pin.left { left: -3.5px; }
+        .hinge-pin.right { right: -3.5px; }
+
+        .airport-sep {
+            font-family: 'Bebas Neue', 'Orbitron', sans-serif;
+            font-size: clamp(2.2rem, 6vw, 3.8rem);
+            color: var(--poster-cyan);
+            text-shadow: 0 0 14px var(--poster-cyan), 0 0 28px rgba(0, 229, 255, 0.4);
+            animation: sepBlink 1s infinite alternate;
+            margin-top: -16px;
+            line-height: 1;
+        }
+
+        @keyframes sepBlink {
+            0% { opacity: 0.25; }
+            100% { opacity: 1; }
+        }
+
+        .airport-label {
+            margin-top: clamp(8px, 1.6vw, 12px);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: clamp(0.58rem, 1.5vw, 0.74rem);
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #8da2b5;
+            text-transform: uppercase;
+            background: rgba(14, 20, 29, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3px 8px;
+            border-radius: 4px;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- GLASS PANEL (REGISTRATION CARD) --- */
         .glass-panel {
             position: relative;
-            background: rgba(8, 16, 24, 0.88) !important;
-            border-radius: 25px;
+            background: rgba(8, 16, 24, 0.92) !important;
+            border-radius: 22px;
             border: 2px solid rgba(0, 229, 255, 0.4);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 255, 136, 0.08);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 229, 255, 0.15), inset 0 0 20px rgba(0, 255, 136, 0.05);
             overflow: hidden;
             z-index: 5;
         }
 
-        .main-content { position: relative; z-index: 10; padding: 20px; }
-
-        h2 { color: var(--poster-blue); font-weight: 900; font-family: 'Orbitron', sans-serif; text-transform: uppercase; text-align: center; }
+        h2 { 
+            color: var(--poster-blue); 
+            font-weight: 900; 
+            font-family: 'Orbitron', sans-serif; 
+            text-transform: uppercase; 
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 0 0 18px rgba(0, 229, 255, 0.6);
+            margin-bottom: 25px;
+        }
 
         .form-label { 
-            color: #fff !important; font-weight: 800 !important; 
-            text-transform: uppercase; font-size: 0.85rem;
+            color: #fff !important; 
+            font-weight: 800 !important; 
+            text-transform: uppercase; 
+            font-size: 0.85rem;
             font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
         }
 
         .form-control, .form-select { 
             background: rgba(255, 255, 255, 0.05) !important; 
             color: #fff !important;
-            font-weight: 700 !important; border: 1px solid rgba(255,255,255,0.2);
-            padding: 12px; border-radius: 10px;
+            font-weight: 700 !important; 
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            padding: 12px 15px; 
+            border-radius: 10px;
             opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--poster-mint) !important;
+            box-shadow: 0 0 16px rgba(0, 255, 136, 0.4) !important;
+            outline: none;
         }
         
         .form-select option {
-            background-color: #1a1a2e !important;
+            background-color: #0c121d !important;
             color: #fff !important;
         }
 
         .form-control::placeholder { color: rgba(255,255,255,0.4) !important; }
-
-        /* --- COUNTDOWN STYLES --- */
-        .countdown-container {
-            text-align: center;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid rgba(31, 193, 209, 0.2);
-        }
-        .countdown-box { display: inline-flex; gap: 15px; }
-        .count-item { min-width: 60px; }
-        .count-number {
-            display: block; font-size: 1.8rem; font-weight: 900;
-            font-family: 'Orbitron', sans-serif; color: var(--poster-blue);
-        }
-        .count-label {
-            font-size: 0.6rem; text-transform: uppercase;
-            color: var(--poster-pink); font-family: 'Orbitron', sans-serif;
-        }
 
         /* ANIMATIONS */
         @keyframes flyInRight { from { opacity: 0; transform: translateX(500px); } to { opacity: 1; transform: translateX(0); } }
@@ -122,7 +513,13 @@
 
         #eventSection, #termsSection { display: none; }
 
-        .event-grid { border: 2px solid var(--poster-pink); background: rgba(209, 31, 183, 0.05); border-radius: 20px; padding: 15px; }
+        .event-grid { 
+            border: 2px solid var(--poster-pink); 
+            background: rgba(0, 255, 136, 0.05); 
+            border-radius: 20px; 
+            padding: 15px; 
+            box-shadow: inset 0 0 20px rgba(0, 255, 136, 0.08);
+        }
         
         .event-card {
             background: rgba(255, 255, 255, 0.03) !important; 
@@ -133,6 +530,13 @@
             display: flex !important;
             align-items: flex-start;
             animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover {
+            border-color: var(--poster-cyan);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+            transform: translateY(-2px);
         }
 
         .event-check {
@@ -164,14 +568,28 @@
         .terms-list { font-size: 0.85rem; color: #fff; list-style-type: decimal; font-weight: 600; text-align: left; }
 
         .btn-nav, .btn-submit { 
-            background: linear-gradient(135deg, var(--poster-mint), var(--poster-cyan)); border: none; padding: 18px; 
-            font-weight: 900; font-family: 'Orbitron', sans-serif; letter-spacing: 1.5px;
-            display: none; width: 100%; margin-top: 20px; border-radius: 10px; color: #04070c;
+            background: linear-gradient(135deg, var(--poster-mint), var(--poster-cyan)); 
+            border: none; 
+            padding: 16px; 
+            font-weight: 900; 
+            font-family: 'Orbitron', sans-serif; 
+            letter-spacing: 2px;
+            display: none; 
+            width: 100%; 
+            margin-top: 20px; 
+            border-radius: 10px; 
+            color: #04070c;
             box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
             transition: all 0.3s ease;
         }
 
-        .btn-submit { background: linear-gradient(135deg, var(--poster-mint), var(--poster-cyan)); display: block; color: #04070c; }
+        .btn-nav:hover, .btn-submit:hover {
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.7);
+            transform: translateY(-2px);
+            color: #04070c;
+        }
+
+        .btn-submit { display: block; }
 
         #successWrapper {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
@@ -182,49 +600,151 @@
         .success-card { background: rgba(8, 16, 24, 0.9); border: 2px solid var(--poster-cyan); padding: 30px; border-radius: 20px; width: 100%; max-width: 450px; box-shadow: 0 0 40px rgba(0, 229, 255, 0.3); }
         .is-invalid-custom { border-color: #ff4d4d !important; box-shadow: 0 0 10px rgba(255, 77, 77, 0.5) !important; }
         .is-valid-custom { border-color: #2ecc71 !important; box-shadow: 0 0 10px rgba(46, 204, 113, 0.5) !important; }
+        
         /* Blinking animation for Group Event Tag */
-@keyframes blink-animation {
-    0% { opacity: 1; }
-    50% { opacity: 0.2; }
-    100% { opacity: 1; }
-}
+        @keyframes blink-animation {
+            0% { opacity: 1; }
+            50% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
 
-.group-tag {
-    font-size: 0.6rem;
-    background-color: var(--poster-pink);
-    color: white;
-    padding: 2px 6px;
-    border-radius: 4px;
-    margin-left: 8px;
-    font-family: 'Orbitron', sans-serif;
-    animation: blink-animation 1s infinite;
-    vertical-align: middle;
-    display: inline-block;
-}
+        .group-tag {
+            font-size: 0.6rem;
+            background-color: var(--poster-pink);
+            color: #04070c;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+            font-family: 'Orbitron', sans-serif;
+            animation: blink-animation 1s infinite;
+            vertical-align: middle;
+            display: inline-block;
+        }
+
+        .footer-credit {
+            margin-top: 35px;
+            font-size: clamp(0.6rem, 2vw, 0.72rem);
+            color: #6c757d;
+            letter-spacing: 1px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            padding-bottom: 25px;
+        }
     </style>
 </head>
 <body>
+
+    <!-- TOP NAVIGATION BAR -->
+    <nav class="top-nav">
+        <a href="index.html" class="nav-logo">TECHNOVA <span style="color:var(--poster-mint)">3.0</span></a>
+        <div>
+            <a href="index.html" class="nav-register-btn"><i class="fas fa-arrow-left me-1"></i> BACK TO HOME</a>
+        </div>
+    </nav>
 
     <div id="particles-js"></div>
     <div id="qrcode-hidden" style="display:none;"></div> 
 
     <div class="main-content container my-4" id="mainUI">
-        <div class="poster-container animate__animated animate__fadeInDown">
-            <img src="synapse-poster.jpg" alt="Synapse 2026 Poster" class="poster-image" style="width:100%; height:auto; border-radius:10px;">
+        
+        <!-- TECHNOVA HERO DETAILS & AIRPORT FLAP COUNTDOWN -->
+        <div class="technova-reg-header d-flex flex-column align-items-center text-center mb-4">
+            <div class="college-presents animate__animated animate__fadeInDown">
+                EKNM Govt Polytechnic College Thrikkarippur <br>
+                <span class="presents-text">PRESENTS</span>
+            </div>
+
+            <p class="subtitle"><span id="typing-text"></span><span class="cursor">&nbsp;</span></p>
+            
+            <h1 id="main-heading" class="glitch-title animate__animated animate__fadeIn">Technova 3.0</h1>
+            
+            <div id="launch-notice" class="animate__animated animate__fadeIn"><i class="far fa-calendar-alt"></i> 28 & 29 JANUARY 2027</div>
+            
+            <!-- SOLARI SPLIT-FLAP AIRPORT BOARD -->
+            <div class="airport-board animate__animated animate__zoomIn">
+                <div class="airport-flaps-row">
+                    <!-- DAYS -->
+                    <div class="airport-unit">
+                        <div class="split-card" id="card-days">
+                            <div class="flap top-base"><div class="flap-content">00</div></div>
+                            <div class="flap bottom-base"><div class="flap-content">00</div></div>
+                            <div class="split-leaf">
+                                <div class="leaf-face front"><div class="flap-content">00</div></div>
+                                <div class="leaf-face back"><div class="flap-content">00</div></div>
+                            </div>
+                            <div class="split-slit"></div>
+                            <div class="hinge-pin left"></div>
+                            <div class="hinge-pin right"></div>
+                        </div>
+                        <div class="airport-label">DAYS</div>
+                    </div>
+
+                    <!-- COLON -->
+                    <div class="airport-sep">:</div>
+
+                    <!-- HOURS -->
+                    <div class="airport-unit">
+                        <div class="split-card" id="card-hours">
+                            <div class="flap top-base"><div class="flap-content">00</div></div>
+                            <div class="flap bottom-base"><div class="flap-content">00</div></div>
+                            <div class="split-leaf">
+                                <div class="leaf-face front"><div class="flap-content">00</div></div>
+                                <div class="leaf-face back"><div class="flap-content">00</div></div>
+                            </div>
+                            <div class="split-slit"></div>
+                            <div class="hinge-pin left"></div>
+                            <div class="hinge-pin right"></div>
+                        </div>
+                        <div class="airport-label">HOURS</div>
+                    </div>
+
+                    <!-- COLON -->
+                    <div class="airport-sep">:</div>
+
+                    <!-- MINUTES -->
+                    <div class="airport-unit">
+                        <div class="split-card" id="card-minutes">
+                            <div class="flap top-base"><div class="flap-content">00</div></div>
+                            <div class="flap bottom-base"><div class="flap-content">00</div></div>
+                            <div class="split-leaf">
+                                <div class="leaf-face front"><div class="flap-content">00</div></div>
+                                <div class="leaf-face back"><div class="flap-content">00</div></div>
+                            </div>
+                            <div class="split-slit"></div>
+                            <div class="hinge-pin left"></div>
+                            <div class="hinge-pin right"></div>
+                        </div>
+                        <div class="airport-label">MINUTES</div>
+                    </div>
+
+                    <!-- COLON -->
+                    <div class="airport-sep">:</div>
+
+                    <!-- SECONDS -->
+                    <div class="airport-unit">
+                        <div class="split-card" id="card-seconds">
+                            <div class="flap top-base"><div class="flap-content">00</div></div>
+                            <div class="flap bottom-base"><div class="flap-content">00</div></div>
+                            <div class="split-leaf">
+                                <div class="leaf-face front"><div class="flap-content">00</div></div>
+                                <div class="leaf-face back"><div class="flap-content">00</div></div>
+                            </div>
+                            <div class="split-slit"></div>
+                            <div class="hinge-pin left"></div>
+                            <div class="hinge-pin right"></div>
+                        </div>
+                        <div class="airport-label">SECONDS</div>
+                    </div>
+                </div>
+            </div>
         </div>
 
+        <!-- REGISTRATION FORM CARD -->
         <div class="row justify-content-center">
             <div class="col-lg-8">
                 <div class="card p-4 p-md-5 glass-panel">
-                    
-                    <div class="countdown-container animate__animated animate__fadeIn">
-                        <div class="countdown-box">
-                            <div class="count-item"><span class="count-number" id="days">00</span><span class="count-label">Days</span></div>
-                            <div class="count-item"><span class="count-number" id="hours">00</span><span class="count-label">Hrs</span></div>
-                            <div class="count-item"><span class="count-number" id="minutes">00</span><span class="count-label">Min</span></div>
-                            <div class="count-item"><span class="count-number" id="seconds">00</span><span class="count-label">Sec</span></div>
-                        </div>
-                    </div>
 
                     <form id="regForm">
                         <div id="regDataSection">
@@ -297,8 +817,11 @@
                 </div>
             </div>
         </div>
+
+        <p class="footer-credit">WEBSITE POWERED BY TEAM CT, GRWPC</p>
     </div>
 
+    <!-- REGISTRATION SUCCESS MODAL / RECEIPT -->
     <div id="successWrapper">
         <div class="success-card animate__animated animate__zoomIn">
             <h2 style="text-align: center; font-size: 1.5rem; margin-bottom: 20px;">Success!</h2>
@@ -312,21 +835,102 @@
 
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
     <script>
-        // COUNTDOWN LOGIC
-        const launchDate = new Date("January 28, 2027 09:00:00").getTime();
-        const timer = setInterval(function() {
+        // Typing Effect Loop
+        const fullText = "Connecting Ideas. Creating Innovation.";
+        const typingElement = document.getElementById("typing-text");
+        let isDeleting = false;
+        let charIndex = 0;
+
+        function typeLoop() {
+            if (!typingElement) return;
+            const currentDisplay = isDeleting 
+                ? fullText.substring(0, charIndex - 1) 
+                : fullText.substring(0, charIndex + 1);
+
+            typingElement.innerHTML = currentDisplay;
+            charIndex = isDeleting ? charIndex - 1 : charIndex + 1;
+
+            let typeSpeed = isDeleting ? 40 : 80;
+            if (!isDeleting && charIndex === fullText.length) { isDeleting = true; typeSpeed = 2000; } 
+            else if (isDeleting && charIndex === 0) { isDeleting = false; typeSpeed = 500; }
+            setTimeout(typeLoop, typeSpeed);
+        }
+        setTimeout(typeLoop, 500);
+
+        // Airport Split-Flap Clock Controller (Solari Flapper)
+        function flipAirportCard(cardId, newVal) {
+            const card = document.getElementById(cardId);
+            if (!card) return;
+            const topBase = card.querySelector('.top-base .flap-content');
+            const bottomBase = card.querySelector('.bottom-base .flap-content');
+            const leaf = card.querySelector('.split-leaf');
+            const leafFront = card.querySelector('.leaf-face.front .flap-content');
+            const leafBack = card.querySelector('.leaf-face.back .flap-content');
+
+            const currentVal = bottomBase.textContent.trim();
+            if (currentVal === newVal) return;
+
+            // Setup leaf
+            leafFront.textContent = currentVal;
+            leafBack.textContent = newVal;
+            topBase.textContent = newVal;
+
+            leaf.classList.remove('flipping');
+            void leaf.offsetWidth; // Force reflow
+            leaf.classList.add('flipping');
+
+            setTimeout(() => {
+                bottomBase.textContent = newVal;
+                leaf.classList.remove('flipping');
+            }, 520);
+        }
+
+        // Countdown Timer - Target: January 28, 2027 09:00:00 AM IST
+        const launchDate = new Date("2027-01-28T09:00:00+05:30").getTime();
+        let isFirstAirportRun = true;
+
+        function updateMainCountdown() {
             const now = new Date().getTime();
             const distance = launchDate - now;
-            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const s = Math.floor((distance % (1000 * 60)) / 1000);
-            document.getElementById("days").innerHTML = d.toString().padStart(2, '0');
-            document.getElementById("hours").innerHTML = h.toString().padStart(2, '0');
-            document.getElementById("minutes").innerHTML = m.toString().padStart(2, '0');
-            document.getElementById("seconds").innerHTML = s.toString().padStart(2, '0');
-            if (distance < 0) { clearInterval(timer); document.querySelector(".countdown-container").style.display = 'none'; }
-        }, 1000);
+            
+            if (distance <= 0) {
+                if (window.mainTimer) clearInterval(window.mainTimer);
+                ['card-days', 'card-hours', 'card-minutes', 'card-seconds'].forEach(cid => {
+                    const card = document.getElementById(cid);
+                    if (card) {
+                        card.querySelector('.top-base .flap-content').textContent = '00';
+                        card.querySelector('.bottom-base .flap-content').textContent = '00';
+                    }
+                });
+                const ln = document.getElementById("launch-notice");
+                if (ln) ln.innerHTML = "TECHNOVA 3.0 IS LIVE!";
+                return;
+            }
+
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            const s = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+            
+            if (isFirstAirportRun) {
+                ['days', 'hours', 'minutes', 'seconds'].forEach((unit, idx) => {
+                    const val = [d, h, m, s][idx];
+                    const card = document.getElementById('card-' + unit);
+                    if (card) {
+                        card.querySelector('.top-base .flap-content').textContent = val;
+                        card.querySelector('.bottom-base .flap-content').textContent = val;
+                    }
+                });
+                isFirstAirportRun = false;
+            } else {
+                flipAirportCard('card-days', d);
+                flipAirportCard('card-hours', h);
+                flipAirportCard('card-minutes', m);
+                flipAirportCard('card-seconds', s);
+            }
+        }
+        updateMainCountdown();
+        window.mainTimer = setInterval(updateMainCountdown, 1000);
 
         particlesJS("particles-js", {
             "particles": {
