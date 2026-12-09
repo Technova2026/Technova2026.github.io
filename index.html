@@ -231,29 +231,6 @@
             border-radius: 10px;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 
                         0 0 15px rgba(0, 229, 255, 0.15);
-            transition: box-shadow 0.25s ease, border-color 0.25s ease;
-        }
-
-        .split-card.is-flipping {
-            box-shadow: 0 16px 42px rgba(0, 0, 0, 0.95), 
-                        0 0 32px rgba(0, 255, 136, 0.7),
-                        0 0 55px rgba(0, 229, 255, 0.45);
-        }
-
-        .split-card.is-flipping .flap.bottom-base::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.8);
-            animation: bottomShadowFade 0.52s ease-out;
-            pointer-events: none;
-            z-index: 5;
-        }
-
-        @keyframes bottomShadowFade {
-            0% { opacity: 0; }
-            50% { opacity: 0.85; }
-            100% { opacity: 0; }
         }
 
         .flap {
@@ -345,8 +322,8 @@
             border-top-left-radius: 10px;
             border-top-right-radius: 10px;
             border: 1px solid rgba(0, 229, 255, 0.45);
-            border-bottom: 2px solid #00ff88;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 20px rgba(0, 255, 136, 0.5);
+            border-bottom: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
         }
         .leaf-face.front .flap-content { top: 0; }
 
@@ -383,37 +360,14 @@
         }
         .leaf-face.back .flap-content { top: -100%; }
 
-        /* Luminous glow shine on incoming back flap */
-        .leaf-face.back::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(0deg, rgba(0, 255, 136, 0.35) 0%, rgba(0, 229, 255, 0.18) 50%, rgba(0,0,0,0) 100%);
-            opacity: 0;
-            pointer-events: none;
-        }
-        .split-leaf.flipping .leaf-face.back::after {
-            animation: backGlowFlash 0.52s ease-out forwards;
-        }
-
-        @keyframes backGlowFlash {
-            0% { opacity: 0; }
-            40% { opacity: 0.9; }
-            100% { opacity: 0; }
-        }
-
         /* Dynamic 3D Drop Motion with Mechanical Recoil Snap & Ambient Shadow */
         @keyframes flipDownward {
             0% {
                 transform: rotateX(0deg);
-                filter: drop-shadow(0 0 0 rgba(0, 255, 136, 0));
             }
             45% {
                 transform: rotateX(-90deg);
-                filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 20px rgba(0, 255, 136, 0.8));
+                filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.95));
             }
             76% {
                 transform: rotateX(-186deg);
@@ -423,7 +377,6 @@
             }
             100% {
                 transform: rotateX(-180deg);
-                filter: drop-shadow(0 0 0 rgba(0, 255, 136, 0));
             }
         }
 
@@ -2654,15 +2607,12 @@
             topBase.textContent = newVal;
 
             leaf.classList.remove('flipping');
-            card.classList.remove('is-flipping');
             void leaf.offsetWidth; // Force reflow
             leaf.classList.add('flipping');
-            card.classList.add('is-flipping');
 
             setTimeout(() => {
                 bottomBase.textContent = newVal;
                 leaf.classList.remove('flipping');
-                card.classList.remove('is-flipping');
             }, 520);
         }
 
