@@ -6,7 +6,7 @@
     <title>Technova 3.0</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
 
@@ -274,11 +274,35 @@
         /* 3D Split-Flap Card */
         .split-card {
             position: relative;
-            width: clamp(56px, 15vw, 96px);
-            height: clamp(74px, 19vw, 122px);
-            perspective: 600px;
-            border-radius: 8px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+            width: clamp(58px, 14.5vw, 100px);
+            height: clamp(94px, 23.5vw, 158px);
+            perspective: 700px;
+            border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 
+                        0 0 15px rgba(0, 229, 255, 0.15);
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .split-card.is-flipping {
+            box-shadow: 0 16px 42px rgba(0, 0, 0, 0.95), 
+                        0 0 32px rgba(0, 255, 136, 0.7),
+                        0 0 55px rgba(0, 229, 255, 0.45);
+        }
+
+        .split-card.is-flipping .flap.bottom-base::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            animation: bottomShadowFade 0.52s ease-out;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes bottomShadowFade {
+            0% { opacity: 0; }
+            50% { opacity: 0.85; }
+            100% { opacity: 0; }
         }
 
         .flap {
@@ -300,33 +324,40 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2rem, 6.8vw, 4.2rem);
-            font-weight: 900;
-            color: var(--poster-mint);
-            text-shadow: 0 0 16px rgba(0, 255, 136, 0.45);
-            letter-spacing: 1px;
+            font-family: 'Bebas Neue', 'Share Tech Mono', sans-serif;
+            font-size: clamp(3.8rem, 11vw, 7.2rem);
+            font-weight: 700;
+            line-height: 1;
+            color: #00ff88;
+            text-shadow: 0 0 12px rgba(0, 255, 136, 0.9), 
+                         0 0 25px rgba(0, 255, 136, 0.5), 
+                         0 0 45px rgba(0, 229, 255, 0.35);
+            letter-spacing: clamp(1px, 0.4vw, 2.5px);
+            pointer-events: none;
+            user-select: none;
         }
 
         .flap.top-base {
             top: 0;
-            background: linear-gradient(180deg, #1f2735 0%, #151b25 100%);
-            border-top-left-radius: 8px;
-            border-top-right-radius: 8px;
-            border: 1px solid rgba(0, 229, 255, 0.35);
+            background: linear-gradient(180deg, #222b3b 0%, #171e29 70%, #11161f 100%);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            border: 1px solid rgba(0, 229, 255, 0.4);
             border-bottom: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -3px 6px rgba(0, 0, 0, 0.4);
         }
         .flap.top-base .flap-content { top: 0; }
 
         .flap.bottom-base {
-            bottom: 0;
-            background: linear-gradient(180deg, #0e121a 0%, #171d28 100%);
-            border-bottom-left-radius: 8px;
-            border-bottom-right-radius: 8px;
-            border: 1px solid rgba(0, 229, 255, 0.35);
+            top: 50%;
+            background: linear-gradient(180deg, #0c1017 0%, #121822 40%, #1a222f 100%);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            border: 1px solid rgba(0, 229, 255, 0.4);
             border-top: none;
+            box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
         }
-        .flap.bottom-base .flap-content { bottom: 0; }
+        .flap.bottom-base .flap-content { top: -100%; }
 
         /* Moving 3D Leaf */
         .split-leaf {
@@ -343,7 +374,7 @@
 
         .split-leaf.flipping {
             display: block;
-            animation: flipDownward 0.48s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation: flipDownward 0.52s cubic-bezier(0.25, 1, 0.5, 1) forwards;
         }
 
         .leaf-face {
@@ -359,64 +390,140 @@
         }
 
         .leaf-face.front {
-            background: linear-gradient(180deg, #1f2735 0%, #151b25 100%);
-            border-top-left-radius: 8px;
-            border-top-right-radius: 8px;
-            border: 1px solid rgba(0, 229, 255, 0.4);
-            border-bottom: none;
+            background: linear-gradient(180deg, #222b3b 0%, #171e29 70%, #11161f 100%);
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            border-bottom: 2px solid #00ff88;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 20px rgba(0, 255, 136, 0.5);
         }
         .leaf-face.front .flap-content { top: 0; }
 
-        .leaf-face.back {
-            background: linear-gradient(180deg, #0e121a 0%, #171d28 100%);
-            border-bottom-left-radius: 8px;
-            border-bottom-right-radius: 8px;
-            border: 1px solid rgba(0, 229, 255, 0.4);
-            border-top: none;
-            transform: rotateX(180deg);
-        }
-        .leaf-face.back .flap-content { bottom: 0; }
-
-        @keyframes flipDownward {
-            0% { transform: rotateX(0deg); }
-            100% { transform: rotateX(-180deg); }
-        }
-
-        /* Center Mechanical Split Seam */
-        .split-slit {
+        /* Dynamic shading on front leaf as it flips down */
+        .leaf-face.front::after {
+            content: '';
             position: absolute;
-            top: calc(50% - 1.5px);
+            top: 0;
             left: 0;
             width: 100%;
-            height: 3px;
-            background: #05070a;
-            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), 0 -1px 2px rgba(0, 0, 0, 0.9);
-            z-index: 20;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .split-leaf.flipping .leaf-face.front::after {
+            animation: frontShade 0.52s ease-in forwards;
         }
 
-        /* Side Hinge Pins */
+        @keyframes frontShade {
+            0% { opacity: 0; }
+            50% { opacity: 0.9; }
+            100% { opacity: 1; }
+        }
+
+        .leaf-face.back {
+            background: linear-gradient(180deg, #0c1017 0%, #121822 40%, #1a222f 100%);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            border-top: none;
+            transform: rotateX(180deg);
+            box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.5);
+        }
+        .leaf-face.back .flap-content { top: -100%; }
+
+        /* Luminous glow shine on incoming back flap */
+        .leaf-face.back::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(0, 255, 136, 0.35) 0%, rgba(0, 229, 255, 0.18) 50%, rgba(0,0,0,0) 100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .split-leaf.flipping .leaf-face.back::after {
+            animation: backGlowFlash 0.52s ease-out forwards;
+        }
+
+        @keyframes backGlowFlash {
+            0% { opacity: 0; }
+            40% { opacity: 0.9; }
+            100% { opacity: 0; }
+        }
+
+        /* Dynamic 3D Drop Motion with Mechanical Recoil Snap & Ambient Shadow */
+        @keyframes flipDownward {
+            0% {
+                transform: rotateX(0deg);
+                filter: drop-shadow(0 0 0 rgba(0, 255, 136, 0));
+            }
+            45% {
+                transform: rotateX(-90deg);
+                filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 20px rgba(0, 255, 136, 0.8));
+            }
+            76% {
+                transform: rotateX(-186deg);
+            }
+            88% {
+                transform: rotateX(-177deg);
+            }
+            100% {
+                transform: rotateX(-180deg);
+                filter: drop-shadow(0 0 0 rgba(0, 255, 136, 0));
+            }
+        }
+
+        /* Center Mechanical Split Seam (Hairline seam, non-destructive to digits) */
+        .split-slit {
+            position: absolute;
+            top: calc(50% - 0.75px);
+            left: 0;
+            width: 100%;
+            height: 1.5px;
+            background: rgba(4, 7, 12, 0.85);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1), 0 -1px 1px rgba(0, 0, 0, 0.8);
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        /* Side Hinge Pins with metallic finish and cyan jewel core */
         .hinge-pin {
             position: absolute;
-            top: calc(50% - 7px);
-            width: 5px;
-            height: 14px;
-            background: linear-gradient(180deg, #6c7d93 0%, #2e3846 100%);
-            border: 1px solid #1a222d;
+            top: calc(50% - 8px);
+            width: 6px;
+            height: 16px;
+            background: linear-gradient(180deg, #8192a6 0%, #3a4758 50%, #1e2632 100%);
+            border: 1px solid #101620;
             border-radius: 3px;
             z-index: 25;
-            box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.9), 0 0 3px rgba(0, 229, 255, 0.4);
         }
-        .hinge-pin.left { left: -3px; }
-        .hinge-pin.right { right: -3px; }
+        .hinge-pin::after {
+            content: '';
+            position: absolute;
+            top: calc(50% - 2px);
+            left: 1px;
+            width: 2px;
+            height: 4px;
+            background: #00ff88;
+            border-radius: 1px;
+            box-shadow: 0 0 4px #00ff88;
+        }
+        .hinge-pin.left { left: -3.5px; }
+        .hinge-pin.right { right: -3.5px; }
 
         /* Blinking Colon */
         .airport-sep {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(1.6rem, 4.5vw, 2.8rem);
+            font-family: 'Bebas Neue', 'Orbitron', sans-serif;
+            font-size: clamp(2.4rem, 6.5vw, 4.2rem);
             color: var(--poster-cyan);
-            text-shadow: 0 0 10px var(--poster-cyan);
+            text-shadow: 0 0 14px var(--poster-cyan), 0 0 28px rgba(0, 229, 255, 0.4);
             animation: sepBlink 1s infinite alternate;
-            margin-top: -14px;
+            margin-top: -16px;
+            line-height: 1;
         }
 
         @keyframes sepBlink {
@@ -2605,13 +2712,16 @@
             topBase.textContent = newVal;
 
             leaf.classList.remove('flipping');
+            card.classList.remove('is-flipping');
             void leaf.offsetWidth; // Force reflow
             leaf.classList.add('flipping');
+            card.classList.add('is-flipping');
 
             setTimeout(() => {
                 bottomBase.textContent = newVal;
                 leaf.classList.remove('flipping');
-            }, 480);
+                card.classList.remove('is-flipping');
+            }, 520);
         }
 
         // Countdown Timer - Target: January 28, 2027 09:00:00 AM IST
